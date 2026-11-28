@@ -3,10 +3,18 @@
   // billion-context (plugins/billion-context.js) owns compression; native
   // auto-compaction on top of it would double-compress.
   "compaction": { "auto": false },
+  "model": "claude-agent/opus",
+  // Adaptive leaves fresh prompts on OpenCode's selected model when both quotas are exhausted.
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "claude-agent", "effect": "allow" },
+    { "action": "provider.use", "resource": "openai", "effect": "allow" }
+  ],
   "plugins": [
     "@dietrichgebert/ponytail@5.3.3",
     "opencode-mem@2.44.0",
     "@max10240/opencode-plugin-send-message-across-sessions@1.0.39",
+    "@coool/opencode-adaptive@1.6.5",
     { "package": "opencode-nap@0.1.7", "options": { "idleMinutes": 5, "blurIdleMinutes": 1 } }
   ],
   "mcp": {
