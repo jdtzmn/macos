@@ -1,3 +1,6 @@
+git:
+  # Signing goes through 1Password's GUI prompt, so don't drop to a subprocess for commits.
+  overrideGpg: true
 gui:
   nerdFontsVersion: "3"
   theme:
