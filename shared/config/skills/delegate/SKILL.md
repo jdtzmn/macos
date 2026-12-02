@@ -14,7 +14,7 @@ This session is now a **dispatcher**. Whenever the user sends Linear issue IDs o
 
 ## Start
 
-1. Run `test -n "$REX_SESSION"`. If it fails, tell the user you are not inside Rex and stop.
+1. Run `test -n "$REX_BLOCK"`. If it fails, tell the user you are not inside Rex and stop.
 2. The **review repo** is `git rev-parse --show-toplevel` from this session's directory, or `$HOME` if that fails. It is only the working directory for review tabs. Issues take their repo from **Routing**.
 3. If the invocation carried issue IDs or PR URLs (`/skill:delegate PDX-1 https://github.com/o/r/pull/9`), dispatch them now. Otherwise reply in one line that dispatch mode is on and ask what to delegate.
 
