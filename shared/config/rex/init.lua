@@ -6,3 +6,9 @@ rex.bind("alt+h", "pane.focus", { direction = "left" })
 rex.bind("alt+j", "pane.focus", { direction = "down" })
 rex.bind("alt+k", "pane.focus", { direction = "up" })
 rex.bind("alt+l", "pane.focus", { direction = "right" })
+
+-- Rex preview.25 has no built-in Pi resume rule; this matches the one newer Rex ships.
+-- Pi 1.7+ reports `pi --session <uuid>`, which this trusts.
+rex.set("resume.trust.pi", {
+  command = { "pi", "--session", rex.match.uuid },
+})
