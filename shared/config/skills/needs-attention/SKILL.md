@@ -17,7 +17,7 @@ The inbox sits beside an **orchestrator** (a tab where the user plans and dispat
 
 ## Watch
 
-The watch list lives in this conversation. End every message with `Watching: <targets> · orchestrator = <tab or none>`, then `Inbox on.`, so both survive summarization.
+The watch list lives in this conversation and rides in the footer of every message (**Report**), so it survives summarization.
 
 For Rex, `watch-rex.sh` (next to this file) polls every 30 seconds and exits when an agent pane **settles** (any state but `working`: `done`, `idle`, `blocked`, `error`) since its last snapshot, printing one row per settled pane: block, state, updated_at, session, tab label. Run it in the background so its exit wakes this session, and restart it after every wake:
 
@@ -33,26 +33,37 @@ For each settled pane, read its tail with `rex capture -s <session> -b <block> -
 
 | Tier | When |
 | --- | --- |
-| 🔴 Blocked | The agent crashed (`error`), is stuck on a permission or tool failure, or a PR it calls ready has failing checks. |
-| 🟠 Decision | The agent ends on a question, a proposal awaiting approval, or "should I go ahead?". |
-| 🟡 Review | The agent reports a PR ready for review or ready to merge, or finished the task and waits for sign-off. |
-| ⚪ Recorded | A design decision was made (approved, chosen, or relayed by the orchestrator). Goes to the decision log only; no alert. |
+| Blocked | The agent crashed (`error`), is stuck on a permission or tool failure, or a PR it calls ready has failing checks. |
+| Decision | The agent ends on a question, a proposal awaiting approval, or "should I go ahead?". |
+| Review | The agent reports a PR ready for review or ready to merge, or finished the task and waits for sign-off. |
+| Recorded | A design decision was made (approved, chosen, or relayed by the orchestrator). Goes to the decision log only; no alert. |
 
 Stay silent when the tail shows the agent reporting progress mid-task, waiting on CI or another tab, or waiting on the orchestrator rather than the user. When the orchestrator already presents a tab's question to the user, fold it into the orchestrator's item and name the tab there. Use only what the tabs say; the inbox does not query GitHub or Linear for status.
 
-An item is **resolved** when its pane goes back to `working` (check the state file on every wake) or the user says `done <n>`.
+An item is **resolved** when its pane goes back to `working` (check the state file on every wake) or the user says `done <n>`. `later <n>` **snoozes** an item: it leaves the report until its pane settles again with a new `updated_at`.
 
 ## Report
 
-The user reads only the latest message, so every report is the whole inbox: every open item, highest tier first, oldest first within a tier. Post one whenever an item is added, changed, or resolved. Tag added or changed items `(new)`; resolved items simply drop out. Each item keeps its number until it resolves, so the user can refer to it.
+The user reads only the latest message, so **every message the inbox sends ends with the report**: change reports, relay confirmations, `go` replies, answers to questions. Anything else the message says comes first, in one line. Post a report on every wake that adds, changes, or resolves an item.
+
+The report is calm: the user should see at once the few things worth their time.
 
 ```markdown
-- 🟠 **2 · Router UI release orchestrator** (new): approve the card-hiding plan (points 1–6) for AGX-43?
-  Holding off on re-orienting AGX-43 until you answer. Waiting 47m.
-- 🟡 **4 · AGX-131 Typing dots gap**: [#21512](https://github.com/<owner>/<repo>/pull/21512) ready, checks green. Needs your review.
+- 🔴 1 · PDX-1996 Read-only docs: the agent crashed · 2h
+- 2 · Router UI release orchestrator: approve the card-hiding plan for AGX-43? *(yes / edit)* · 47m
+- 3 · AGX-72 Slack and Teams parity: Storybook in the first or second PR? · 1h · new
+
+*+ 2 more decisions · 7 PRs to review: [#21512](https://github.com/<owner>/<repo>/pull/21512) [#21480](…) [#21477](…) +4 · `all` to expand*
+
+*Watching: Repo (28 tabs) · orchestrator: Router UI release orchestrator · inbox on*
 ```
 
-- One line for the item: number, tab (and pane, when the tab has several), what the user must do. One line of detail: the evidence and how long it has waited.
+- **Top 3** come from blocked items and decisions only: blocked first, then decisions, oldest first within each. Only blocked items get a mark (🔴); everything else is plain text with no bold.
+- **One list item per item, one line each** (plain lines would run together into a paragraph): number, tab (and pane, when the tab has several), what the agent needs from the user, then how long it has waited. Add `new` for items added or changed since the last report and `relayed` for items whose reply is on its way. When the answer has an obvious shape, end the question with an italic hint (*(yes / edit)*, *(A / B)*) so the user can reply `2 yes` without opening the tab. The detail behind an item is one `go <n>` away, not in the report.
+- **The muted line** (italics) counts what is left: more decisions and blocked items past the top 3, then the review queue as PR links, oldest first, the first three shown and the rest counted (a review with no PR shows as its tab label). Add snoozed items as a count. Drop the line when nothing is left.
+- **The footer** (italics): the watch targets with tab counts, the orchestrator, and `inbox on`.
+- Each item keeps its number until it resolves, so the user can refer to it. Resolved items simply drop out.
+- Narration stays out: no account of skipped panes, sweeps, or what the inbox checked.
 - Hyperlink every PR and Linear issue. Use a full URL that appears in the tail; for a bare `#123`, build the GitHub URL from `git -C <pane dir> remote get-url origin`, where the pane dir is the path in `rex block call -s <session> -b <block> pwd`. Leave a reference unlinked when neither source gives the URL.
 - Panes have no URL. When the user says `go <n>`, switch the app to the pane's tab and focus the pane. `session.select` takes IDs, not labels (`rex block inspect -s <session> <block> --json` gives `.block.window_id`):
 
@@ -62,7 +73,7 @@ The user reads only the latest message, so every report is the whole inbox: ever
 
   The client is the app attached to this session (`rex client ls -s "$REX_BLOCK"`). When several are attached, ask once which one the user is on and remember it.
 
-On `board`, post the same report followed by the decision log (date, decision, source tab, linked PR), then the watch-list footer.
+`all` lists every open item one line each, in the same order, with reviews as items (the PR link and the tab). `board` is `all` followed by the decision log (date, decision, source tab, linked PR). Both end with the footer.
 
 ## Relay
 
