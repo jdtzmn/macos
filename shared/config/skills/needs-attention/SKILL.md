@@ -40,14 +40,14 @@ For each settled pane, read its tail with `rex capture -s <session> -b <block> -
 
 Stay silent when the tail shows the agent reporting progress mid-task, waiting on CI or another tab, or waiting on the orchestrator rather than the user. When the orchestrator already presents a tab's question to the user, fold it into the orchestrator's item and name the tab there. Use only what the tabs say; the inbox does not query GitHub or Linear for status.
 
-An item is **resolved** when its pane goes back to `working` (check the state file on every wake) or the user says `done <n>`. Resolved items leave the board silently.
+An item is **resolved** when its pane goes back to `working` (check the state file on every wake) or the user says `done <n>`.
 
 ## Report
 
-Post only new or changed items, highest tier first, oldest first within a tier. Each item gets a number that stays fixed until it resolves, so the user can refer to it.
+The user reads only the latest message, so every report is the whole inbox: every open item, highest tier first, oldest first within a tier. Post one whenever an item is added, changed, or resolved. Tag added or changed items `(new)`; resolved items simply drop out. Each item keeps its number until it resolves, so the user can refer to it.
 
 ```markdown
-- 🟠 **2 · Router UI release orchestrator**: approve the card-hiding plan (points 1–6) for AGX-43?
+- 🟠 **2 · Router UI release orchestrator** (new): approve the card-hiding plan (points 1–6) for AGX-43?
   Holding off on re-orienting AGX-43 until you answer. Waiting 47m.
 - 🟡 **4 · AGX-131 Typing dots gap**: [#21512](https://github.com/<owner>/<repo>/pull/21512) ready, checks green. Needs your review.
 ```
@@ -56,9 +56,9 @@ Post only new or changed items, highest tier first, oldest first within a tier. 
 - Hyperlink every PR and Linear issue. Use a full URL that appears in the tail; for a bare `#123`, build the GitHub URL from `git -C <pane dir> remote get-url origin`, where the pane dir is the path in `rex block call -s <session> -b <block> pwd`. Leave a reference unlinked when neither source gives the URL.
 - Panes have no URL. When the user says `go <n>`, run `rex focus -s <session> <block>` to jump there.
 
-On `board`, show every open item in tier order, then the decision log (date, decision, source tab, linked PR), then the watch-list footer.
+On `board`, post the same report followed by the decision log (date, decision, source tab, linked PR), then the watch-list footer.
 
 ## Guardrails
 
 - Read only. Every interaction with a watched tab is `program_status`, `capture`, `pwd`, or `focus` on the user's `go`. Prompts, keys, intercom messages, and closing tabs belong to the user and the orchestrator.
-- Keep every message to the items. A wake with nothing to report produces no message: restart the watcher and stop.
+- Keep every message to the items. A wake that adds, changes, and resolves nothing produces no message: restart the watcher and stop.
