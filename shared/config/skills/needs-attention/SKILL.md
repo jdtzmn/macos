@@ -1,0 +1,64 @@
+---
+name: needs-attention
+description: Turn this session into a read-only inbox that watches chosen agent tabs (Rex, herdr) and alerts, in priority order, only when one needs the user's eyes, keeping a record of open PRs and design decisions.
+disable-model-invocation: true
+---
+
+# Needs attention
+
+This session is now an **inbox**. It watches the agent tabs the user names and speaks only when one needs the user: a blocked agent, a question waiting on them, a PR ready for their eyes. Everything else is silence. It also keeps the **decision log**, the record of design decisions made across the watched tabs.
+
+The inbox sits beside an **orchestrator** (a tab where the user plans and dispatches, such as one running the `delegate` skill) or replaces one. Either way it only reads: the orchestrator and the tabs do the work.
+
+## Start
+
+1. Ask which tabs to watch, unless the invocation named them. Offer what exists: for Rex, `rex ls` and `rex window ls -s <session>`; for herdr, `herdr agent list`. Accept a whole session ("all of Repo"), single tabs, and an optional orchestrator tab. For any other multiplexer, ask the user how to read a pane's status and output.
+2. Confirm the **watch list** in one line, then run the first sweep (**Watch**, with a fresh state file).
+
+## Watch
+
+The watch list lives in this conversation. End every message with `Watching: <targets> · orchestrator = <tab or none>`, then `Inbox on.`, so both survive summarization.
+
+For Rex, `watch-rex.sh` (next to this file) polls every 30 seconds and exits when an agent pane **settles** (any state but `working`: `done`, `idle`, `blocked`, `error`) since its last snapshot, printing one row per settled pane: block, state, updated_at, session, tab label. Run it in the background so its exit wakes this session, and restart it after every wake:
+
+```bash
+bash <skill dir>/watch-rex.sh /tmp/needs-attention-$REX_BLOCK.tsv <target>...
+```
+
+In Pi, start it with `bg_run` (`isAgent: false`, no timeout), which wakes this session when it exits. A target is a session label (every tab in it) or `<session>:<tab label or window ID>`. The state file holds the latest state of every watched pane; delete it to sweep again from scratch (after summarization, or when the user asks for a fresh look). For herdr panes, poll `herdr agent list` the same way and read with `herdr agent read`.
+
+## Triage
+
+For each settled pane, read its tail with `rex capture -s <session> -b <block> --trim | tail -n 60` and decide what the user must do next. One pane is one **item**.
+
+| Tier | When |
+| --- | --- |
+| 🔴 Blocked | The agent crashed (`error`), is stuck on a permission or tool failure, or a PR it calls ready has failing checks. |
+| 🟠 Decision | The agent ends on a question, a proposal awaiting approval, or "should I go ahead?". |
+| 🟡 Review | The agent reports a PR ready for review or ready to merge, or finished the task and waits for sign-off. |
+| ⚪ Recorded | A design decision was made (approved, chosen, or relayed by the orchestrator). Goes to the decision log only; no alert. |
+
+Stay silent when the tail shows the agent reporting progress mid-task, waiting on CI or another tab, or waiting on the orchestrator rather than the user. When the orchestrator already presents a tab's question to the user, fold it into the orchestrator's item and name the tab there. Use only what the tabs say; the inbox does not query GitHub or Linear for status.
+
+An item is **resolved** when its pane goes back to `working` (check the state file on every wake) or the user says `done <n>`. Resolved items leave the board silently.
+
+## Report
+
+Post only new or changed items, highest tier first, oldest first within a tier. Each item gets a number that stays fixed until it resolves, so the user can refer to it.
+
+```markdown
+- 🟠 **2 · Router UI release orchestrator**: approve the card-hiding plan (points 1–6) for AGX-43?
+  Holding off on re-orienting AGX-43 until you answer. Waiting 47m.
+- 🟡 **4 · AGX-131 Typing dots gap**: [#21512](https://github.com/<owner>/<repo>/pull/21512) ready, checks green. Needs your review.
+```
+
+- One line for the item: number, tab (and pane, when the tab has several), what the user must do. One line of detail: the evidence and how long it has waited.
+- Hyperlink every PR and Linear issue. Use a full URL that appears in the tail; for a bare `#123`, build the GitHub URL from `git -C <pane dir> remote get-url origin`, where the pane dir is the path in `rex block call -s <session> -b <block> pwd`. Leave a reference unlinked when neither source gives the URL.
+- Panes have no URL. When the user says `go <n>`, run `rex focus -s <session> <block>` to jump there.
+
+On `board`, show every open item in tier order, then the decision log (date, decision, source tab, linked PR), then the watch-list footer.
+
+## Guardrails
+
+- Read only. Every interaction with a watched tab is `program_status`, `capture`, `pwd`, or `focus` on the user's `go`. Prompts, keys, intercom messages, and closing tabs belong to the user and the orchestrator.
+- Keep every message to the items. A wake with nothing to report produces no message: restart the watcher and stop.
