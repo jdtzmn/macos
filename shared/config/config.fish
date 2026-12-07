@@ -8,6 +8,9 @@ fish_add_path -g "$HOME/.bun/bin"
 
 set -gx RAILWAY_NO_TELEMETRY 1
 
+# Close idle agent-browser daemons (and their headless Chrome) after 30 minutes
+set -gx AGENT_BROWSER_IDLE_TIMEOUT_MS 1800000
+
 # Add uv tool binaries to path
 fish_add_path -g "$HOME/.local/bin"
 
