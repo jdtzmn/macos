@@ -47,6 +47,8 @@
                         (final: prev: { ruby_4_0 = unstablePkgsDarwin.ruby_4_0; })
                         # gh releases faster than nixpkgs 25.11 ships it
                         (final: prev: { gh = unstablePkgsDarwin.gh; })
+                        # prek releases faster than nixpkgs 25.11 ships it
+                        (final: prev: { prek = unstablePkgsDarwin.prek; })
                     ];
                 }
                 ./hosts/macbook/default.nix
@@ -60,6 +62,7 @@
             overlays = [
                 sprite-cli.overlays.default
                 (final: prev: { gh = unstablePkgsLinux.gh; })
+                (final: prev: { prek = unstablePkgsLinux.prek; })
             ];
         };
         mkLinuxHome = { username, homeDirectory, enableSprite ? false }: home-manager.lib.homeManagerConfiguration {
