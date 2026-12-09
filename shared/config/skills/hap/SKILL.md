@@ -22,11 +22,11 @@ Everything else stays in the log.
 
 1. Pick the pad file: `pad="${TMPDIR:-/tmp}/hap-$(date +%s).md"`. Remember the path; every update rewrites this file.
 2. Write the first memo to `$pad` (format below).
-3. Open the pad to the right, keeping focus here:
+3. Open the pad to the right, keeping focus here. The loop redraws only when the file or pane width changes, so it does not flash:
 
    ```sh
    rex split -b "$REX_BLOCK" --split=right --ratio 40 --focus=false --label HAP --json -- \
-     sh -c 'while :; do clear; glowm -no-pager "$0"; sleep 2; done' "$pad"
+     sh -c 'last=; while :; do now="$(stat -f "%m %z" "$0") $(tput cols)"; [ "$now" != "$last" ] && { last=$now; clear; glowm -no-pager "$0"; }; sleep 1; done' "$pad"
    ```
 
 4. Done when `rex capture -b <new block id> --trim` shows the memo text. Tell the human the pad path.
@@ -37,26 +37,23 @@ Rewrite the whole file (never append) when an item appears, changes, or is resol
 
 ## Memo format
 
+One entry per item: a title line, then one or two sentences. No section headings. A closing summary of the work comes last.
+
 ```md
-# Human attention pad: <task, in plain words>
-An AI agent is working on this task and keeps this list of what needs you. Updated <time>.
+### Should the limit be 100 or 1,000 requests per minute?
+Recommend 1,000: the largest customer averages 600 per minute today. Waiting delays only the rollout.
 
-## Summary
-Two sentences: what the agent is doing, and where it stands.
+### [Add per-customer rate limiter (#42)](https://github.com/example/billing/pull/42)
+Rejects requests above the limit with HTTP 429. Checks pass.
 
-## Decisions
-1. **<The choice, as a question>** Options and the agent's recommendation. Why it matters. What waiting costs.
-
-## Blocking questions
-1. **<The question>** What is stuck until it is answered, and where.
-
-## PRs ready for review
-1. **<PR title>** <URL>. What it changes and why, in one line.
+---
+Adding rate limits to the billing API in `~/code/billing`. The limiter is built and tested.
 ```
 
 Rules:
 
-- Write "None" under an empty heading.
-- Make each item stand alone: name things in full, so "the fix" becomes "the login redirect fix in `src/auth.ts`".
-- Put the exact place to act (path, URL, or command) in every item.
+- Decision and blocking-question titles are the question itself.
+- A PR title describes the change and ends with `(#ID)`; the whole title is a link to the PR.
+- Write "Nothing needs you right now." when there are no items.
+- Make each entry stand alone: name things in full, so "the fix" becomes "the login redirect fix in `src/auth.ts`".
 - Keep it to one screen.
