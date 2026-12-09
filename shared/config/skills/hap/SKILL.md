@@ -47,10 +47,10 @@ Check the pad against the current state of the work before each reply, even when
 One entry per item: a title line, then one or two sentences. No section headings. A closing summary of the work comes last.
 
 ```md
-### Should the limit be 100 or 1,000 requests per minute?
+### 1. Should the limit be 100 or 1,000 requests per minute?
 Recommend 1,000: the largest customer averages 600 per minute today. Waiting delays only the rollout.
 
-### [Add per-customer rate limiter (#42)](https://github.com/example/billing/pull/42)
+### 2. [Add per-customer rate limiter (#42)](https://github.com/example/billing/pull/42)
 Rejects requests above the limit with HTTP 429. Checks pass.
 
 ---
@@ -59,8 +59,9 @@ Adding rate limits to the billing API in `~/code/billing`. The limiter is built 
 
 Rules:
 
+- Number every title (`### 1. ...`) so the human can say "do 2" in chat. A number stays with its entry and is never reused, so gaps are fine and new entries take the next number.
 - Decision and blocking-question titles are the question itself.
-- A PR title describes the change and ends with `(#ID)`; the whole title is a link to the PR.
+- A PR title describes the change and ends with `(#ID)`; the title after the number is a link to the PR.
 - Write "Nothing needs you right now." when there are no items.
 - Make each entry stand alone: name things in full, so "the fix" becomes "the login redirect fix in `src/auth.ts`".
 - Keep it to one screen.
