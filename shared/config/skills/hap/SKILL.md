@@ -20,16 +20,10 @@ Everything else stays in the log.
 
 ## Start
 
-1. Pick the pad file: `pad="${TMPDIR:-/tmp}/hap-$(date +%s).md"`. Remember the path; every update rewrites this file.
-2. Write the first memo to `$pad` (format below).
-3. Open the pad to the right, keeping focus here. The loop redraws only when the file or pane width changes, so it does not flash:
-
-   ```sh
-   rex split -b "$REX_BLOCK" --split=right --ratio 40 --focus=false --label HAP --json -- \
-     sh -c 'last=; while :; do now="$(stat -f "%m %z" "$0") $(tput cols)"; [ "$now" != "$last" ] && { last=$now; clear; glowm -no-pager "$0"; }; sleep 1; done' "$pad"
-   ```
-
-4. Done when `rex capture -b <new block id> --trim` shows the memo text. Tell the human the pad path.
+1. Run `sh ~/.agents/skills/hap/open.sh`. It prints the pad path; remember it, since every update rewrites that file. Running it again is safe: it reuses this pane's pad file and pad pane, and reopens the pane if the human closed it.
+2. Read the pad. If it already has entries, keep them and their numbers.
+3. Rewrite the pad with what needs the human now (format below).
+4. Done when `rex capture -b "$(cat <pad path>.pane)" --trim` shows the memo text. Tell the human the pad path.
 
 ## Keep it current
 
@@ -44,9 +38,11 @@ Check the pad against the current state of the work before each reply, even when
 
 ## Memo format
 
-One entry per item: a title line, then one or two sentences. No section headings. A closing summary of the work comes last.
+A status line first, then one entry per item: a title line and one or two sentences. No section headings. A closing summary of the work comes last.
 
 ```md
+**Waiting on you** · 14:02
+
 ### 1. Should the limit be 100 or 1,000 requests per minute?
 Recommend 1,000: the largest customer averages 600 per minute today. Waiting delays only the rollout.
 
@@ -59,9 +55,15 @@ Adding rate limits to the billing API in `~/code/billing`. The limiter is built 
 
 Rules:
 
+- The status line is one of:
+  - `**Waiting on you**`: you have stopped and cannot continue until the human answers.
+  - `**Working**`: you are still making progress; entries can wait.
+  - `**Finished**`: the task is done; only review items remain.
+
+  Follow it with the time of the update.
 - Number every title (`### 1. ...`) so the human can say "do 2" in chat. A number stays with its entry and is never reused, so gaps are fine and new entries take the next number.
 - Decision and blocking-question titles are the question itself.
 - A PR title describes the change and ends with `(#ID)`; the title after the number is a link to the PR.
-- Write "Nothing needs you right now." when there are no items.
+- Write "Nothing needs you right now." under the status line when there are no items.
 - Make each entry stand alone: name things in full, so "the fix" becomes "the login redirect fix in `src/auth.ts`".
 - Keep it to one screen.
