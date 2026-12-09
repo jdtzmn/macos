@@ -26,7 +26,7 @@ Everything else stays in the log.
 
    ```sh
    rex split -b "$REX_BLOCK" --split=right --ratio 40 --focus=false --label HAP --json -- \
-     sh -c 'while :; do clear; fold -s -w "$(tput cols)" "$0" | bat -pl md --paging=never --color=always; sleep 2; done' "$pad"
+     sh -c 'while :; do clear; glowm -no-pager "$0"; sleep 2; done' "$pad"
    ```
 
 4. Done when `rex capture -b <new block id> --trim` shows the memo text. Tell the human the pad path.
