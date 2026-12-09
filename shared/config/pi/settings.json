@@ -96,7 +96,8 @@
       "extensions": []
     },
     "npm:@petechu/pi-rewrite",
-    "git:github.com/jo-inc/pi-reflect@33a72886c8d5882b8b89a4a0ace1bb8d35403ef2"
+    "git:github.com/jo-inc/pi-reflect@33a72886c8d5882b8b89a4a0ace1bb8d35403ef2",
+    "git:github.com/ayghri/i-have-adhd@e32d02007cdb317887b52327ea66da0cc9c7a319"
   ],
   "npmCommand": [
     "bun"
