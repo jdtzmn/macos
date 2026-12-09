@@ -33,7 +33,14 @@ Everything else stays in the log.
 
 ## Keep it current
 
-Rewrite the whole file (never append) when an item appears, changes, or is resolved. Remove resolved items.
+The pad always shows what needs the human right now. From `/hap` until the session ends, rewrite the whole file (never append) before you end each turn in which any of these happened:
+
+- The human answered, decided, or reviewed something: remove that entry.
+- The plan changed: drop entries that no longer apply, add new ones.
+- You hit a new decision or blocking question, or a PR became ready for review: add it.
+- Work moved on: refresh the closing summary.
+
+Check the pad against the current state of the work before each reply, even when nothing seems to have changed.
 
 ## Memo format
 
