@@ -21,7 +21,7 @@ Everything else stays in the log.
 ## Start
 
 1. Run `sh ~/.agents/skills/hap/open.sh`. It prints the pad path; remember it, since every update rewrites that file. Running it again is safe: it reuses this pane's pad file and pad pane, and reopens the pane if the human closed it.
-2. Read the pad. If it already has entries, keep them and their numbers.
+2. Read the pad. If it already has entries, keep the ones that still apply.
 3. Rewrite the pad with what needs the human now (format below).
 4. Done when `rex capture -b "$(cat <pad path>.pane)" --trim` shows the memo text. Tell the human the pad path.
 
@@ -38,16 +38,28 @@ Check the pad against the current state of the work before each reply, even when
 
 ## Memo format
 
-A status line first, then one entry per item: a title line and one or two sentences. No section headings. A closing summary of the work comes last.
+A status line first, then one entry per item, highest priority first. A closing summary of the work comes last. No section headings.
+
+An entry is a title line and one or two sentences. A PR that can merge only after another PR is a **child**: it sits under that **leader** as a quote rather than in its own slot, so the merge order is visible at a glance. A leader that is not itself an item (someone else's PR, or one not ready yet) gets an unnumbered title so its children have something to sit under.
 
 ```md
 **Waiting on you** · 14:02
 
 ### 1. Should the limit be 100 or 1,000 requests per minute?
-Recommend 1,000: the largest customer averages 600 per minute today. Waiting delays only the rollout.
+Recommend 1,000: the largest customer averages 600 per minute today. The rollout agent is waiting on this.
 
 ### 2. [Add per-customer rate limiter (#42)](https://github.com/example/billing/pull/42)
-Rejects requests above the limit with HTTP 429. Checks pass.
+Rejects requests above the limit with HTTP 429 for [BIL-7](https://linear.app/example/issue/BIL-7). Checks pass.
+
+> **↳ 3. [Show each customer's limit in the dashboard (#43)](https://github.com/example/billing/pull/43)**
+>
+> Adds a usage bar per customer. Checks pass.
+
+### [Ana's shared metrics client, not yours (#38)](https://github.com/example/billing/pull/38)
+
+> **↳ 4. [Count 429 responses in metrics (#44)](https://github.com/example/billing/pull/44)**
+>
+> Tags each rejected request with its customer. Checks pass.
 
 ---
 Adding rate limits to the billing API in `~/code/billing`. The limiter is built and tested.
@@ -61,9 +73,12 @@ Rules:
   - `**Finished**`: the task is done; only review items remain.
 
   Follow it with the time of the update.
-- Number every title (`### 1. ...`) so the human can say "do 2" in chat. A number stays with its entry and is never reused, so gaps are fine and new entries take the next number.
+- Order top-level entries by priority. An entry ranks as high as anything it unblocks, and an entry an agent is waiting on comes before a PR that is merely ready. A priority the human names wins.
+- Every PR in a stack is a child of the stack's base, listed in merge order. Write a child as a quote: `↳` before its number, and a blank `>` line between title and sentence, because `glowm` otherwise joins them into one line.
+- Number entries down the screen (1, 2, 3, children included) and renumber on every rewrite, so "do 2" in chat means the second entry as currently shown.
 - Decision and blocking-question titles are the question itself.
-- A PR title describes the change and ends with `(#ID)`; the title after the number is a link to the PR.
+- A PR title describes the change and ends with `(#ID)`; the whole title after the number is a link to the PR. Link whole titles only: `glowm` colors a link inside a heading apart from the rest of it.
+- Link every PR number and Linear issue ID in the descriptions and summary too. Use URLs you have confirmed, such as from `gh pr view <n> --json url` or a Linear lookup; leave the ID as plain text when you cannot.
 - Write "Nothing needs you right now." under the status line when there are no items.
 - Make each entry stand alone: name things in full, so "the fix" becomes "the login redirect fix in `src/auth.ts`".
 - Keep it to one screen.
