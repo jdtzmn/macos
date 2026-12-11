@@ -24,6 +24,7 @@
       croc
       mosh
       uv
+      pnpm
       prek
       # Nix language servers
       nil
