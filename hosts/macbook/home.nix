@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, light, ... }:
 {
   imports = [
     ../../shared/index.nix
@@ -17,6 +17,7 @@
     (callPackage ./ocd.nix { })
     terminal-notifier
     vhs # Terminal demo recording; Nix wrapper supplies ttyd and ffmpeg.
+    light.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   ##############################

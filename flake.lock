@@ -97,6 +97,24 @@
         "type": "github"
       }
     },
+    "light": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1796953904,
+        "narHash": "sha256-6JmEt3u627EBm9O+JX9hV8Pvb4xe4oT4M/6eb/2oVlw=",
+        "owner": "jdtzmn",
+        "repo": "light",
+        "rev": "2ea98a9336c82e50df0431b72dc8dafb5607f631",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jdtzmn",
+        "repo": "light",
+        "type": "github"
+      }
+    },
     "nix-homebrew": {
       "inputs": {
         "brew-src": "brew-src"
@@ -149,6 +167,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1766151767,
         "narHash": "sha256-ai7QH3Kv2hZP90LADKpglwvlfGO7dTMOxh+9ZAwEFkM=",
         "owner": "NixOS",
@@ -168,8 +202,9 @@
         "darwin": "darwin",
         "herdr": "herdr",
         "home-manager": "home-manager",
+        "light": "light",
         "nix-homebrew": "nix-homebrew",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "sprite-cli": "sprite-cli"
       }

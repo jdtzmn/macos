@@ -26,11 +26,14 @@
 
         # Herdr terminal workspace manager
         herdr.url = "github:herdrdev/herdr/v0.9.5";
+
+        # Light (Pi sessions behind a broker); keeps its own nixpkgs for Node 24
+        light.url = "github:jdtzmn/light";
     };
 
 
     # Flake outputs
-    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, darwin, nix-homebrew, sprite-cli, herdr }:
+    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, darwin, nix-homebrew, sprite-cli, herdr, light }:
     let
         repoDir = builtins.getEnv "REPO_DIR";
         unstablePkgsDarwin = import nixpkgs-unstable { system = "aarch64-darwin"; };
@@ -54,7 +57,7 @@
                 ./hosts/macbook/default.nix
             ];
             specialArgs = {
-                inherit repoDir separateAdminAccount herdr;
+                inherit repoDir separateAdminAccount herdr light;
             };
         };
         linuxPkgs = import nixpkgs {
