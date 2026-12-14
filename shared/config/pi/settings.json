@@ -40,7 +40,7 @@
       "source": "npm:pi-hermes-memory@0.9.10",
       "extensions": []
     },
-    "npm:pi-claude-bridge@0.9.3",
+    "npm:pi-claude-bridge@0.13.3",
     {
       "source": "npm:@llblab/pi-telegram@0.58.3",
       "extensions": []
