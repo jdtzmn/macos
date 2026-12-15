@@ -1,4 +1,8 @@
-{ pkgs, light, ... }:
+{ config, pkgs, light, ... }:
+let
+  homeDir = config.home.homeDirectory;
+  billionContextPort = "18922";
+in
 {
   imports = [
     ../../shared/index.nix
@@ -7,6 +11,28 @@
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home = {
     stateVersion = "25.11"; # Nix Darwin README.md says 25.11
+  };
+
+  # Keep the shared proxy independent of any Pi session.
+  launchd.agents.billion-context = {
+    enable = true;
+    config = {
+      Label = "com.jacob.billion-context";
+      ProgramArguments = [
+        "${pkgs.nodejs_24}/bin/node"
+        "${homeDir}/.bun/bin/bili"
+        "start"
+        "--host"
+        "127.0.0.1"
+        "--port"
+        billionContextPort
+      ];
+      WorkingDirectory = homeDir;
+      KeepAlive = true;
+      ThrottleInterval = 10;
+      StandardOutPath = "${homeDir}/Library/Logs/billion-context.log";
+      StandardErrorPath = "${homeDir}/Library/Logs/billion-context.log";
+    };
   };
 
   ##############################
