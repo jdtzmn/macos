@@ -11,6 +11,7 @@ in
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home = {
     stateVersion = "25.11"; # Nix Darwin README.md says 25.11
+    sessionVariables.BILLION_CONTEXT_ATTACH = "http://127.0.0.1:${billionContextPort}";
   };
 
   # Keep the shared proxy independent of any Pi session.
