@@ -13,7 +13,7 @@
   "lastChangelogVersion": "1.10.0",
   "packages": [
     {
-      "source": "npm:pi-web-access@0.25.0",
+      "source": "npm:pi-web-access@0.48.0",
       "extensions": []
     },
     {
