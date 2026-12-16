@@ -25,7 +25,7 @@
     "git:github.com/jdtzmn/pi-image-view@610b6cb5d88411b029b4688f161aa72a263aef5d",
     "npm:pi-zentui@0.21.0",
     {
-      "source": "npm:pi-hermes-memory@0.9.10",
+      "source": "npm:pi-hermes-memory@0.13.0",
       "extensions": []
     },
     "npm:pi-claude-bridge@0.13.3",
