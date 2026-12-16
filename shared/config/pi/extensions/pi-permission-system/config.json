@@ -1,7 +1,6 @@
 {
   "debugLog": false,
   "permissionReviewLog": true,
-  "yoloMode": false,
   "promptTimeoutMs": 5000,
   "permission": {
     "*": "allow",
