@@ -9,6 +9,12 @@
 # home-manager configuration (fish, git, nvim, tmux, opencode, etc.),
 # regardless of which project the workspace was opened for.
 #
+# This script blocks until the switch finishes. Dotfiles hooks with a time
+# limit can run setup-async.sh instead: it starts this script detached in the
+# background and returns at once. Check on it with
+# `~/dotfiles/setup-async.sh status` (or `wait [--timeout N]`), using the path
+# the repo was cloned to; see the header of setup-async.sh for details.
+#
 # Nix is installed single-user (no daemon) here rather than multi-user:
 # devcontainers/devpod workspaces have no init system to run `nix-daemon`
 # as a persistent service, which a multi-user install requires.

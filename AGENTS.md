@@ -91,6 +91,10 @@ python3 tests/test_npm_cli_packages.py -v
 # One regression test
 python3 tests/test_npm_cli_packages.py GlobalNpmPackagesTest.test_fresh_install_and_reapply_always_run_postinstall_then_verify -v
 
+# Async dotfiles installer tests (stub installer; never runs setup.sh)
+bash tests/test_setup_async.sh
+shellcheck setup-async.sh tests/test_setup_async.sh
+
 # Repo-level flake validation
 nix flake check --impure
 
