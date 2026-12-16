@@ -51,28 +51,6 @@
       ]
     },
     {
-      "name": "todo",
-      "source": "npm:@juicesharp/rpiv-todo",
-      "lazy": true,
-      "tools": [
-        "todo"
-      ],
-      "keywords": [
-        "task list",
-        "todo list"
-      ]
-    },
-    {
-      "name": "ultra-compact",
-      "source": "npm:pi-ultra-compact",
-      "lazy": true,
-      "keywords": [
-        "compact context",
-        "ultracompact"
-      ],
-      "description": "Enhanced context compaction"
-    },
-    {
       "name": "web",
       "source": "npm:pi-web-access",
       "lazy": true,
@@ -91,58 +69,6 @@
         "youtube"
       ],
       "description": "Web search, page fetches, and video analysis"
-    },
-    {
-      "name": "context-mode",
-      "source": "npm:context-mode",
-      "lazy": true,
-      "cmd": [
-        "context-mode",
-        "ctx"
-      ],
-      "tools": [
-        "ctx_execute",
-        "ctx_search",
-        "ctx_index"
-      ],
-      "keywords": [
-        "context-mode",
-        "ctx_execute"
-      ],
-      "description": "Context-preserving data-processing tools"
-    },
-    {
-      "name": "lens",
-      "source": "npm:pi-lens",
-      "lazy": true,
-      "cmd": [
-        "lens"
-      ],
-      "tools": [
-        "lens_diagnostics",
-        "symbol_search",
-        "module_report",
-        "lsp_diagnostics"
-      ],
-      "keywords": [
-        "diagnostics",
-        "symbol search",
-        "ast-grep",
-        "lsp"
-      ],
-      "description": "Code intelligence and diagnostics"
-    },
-    {
-      "name": "btw",
-      "source": "npm:pi-btw",
-      "lazy": true,
-      "cmd": [
-        "btw"
-      ],
-      "keywords": [
-        "side conversation"
-      ],
-      "description": "Parallel side conversation"
     },
     {
       "name": "hop",
@@ -170,47 +96,6 @@
         "other pi session"
       ],
       "description": "Local Pi session coordination"
-    },
-    {
-      "name": "cmux",
-      "source": "npm:pi-cmux",
-      "lazy": "after-start",
-      "tools": [
-        "cmux_open_terminal"
-      ],
-      "keywords": [
-        "cmux",
-        "terminal pane",
-        "terminal tab"
-      ],
-      "description": "cmux terminal integration"
-    },
-    {
-      "name": "plan-mode",
-      "source": "npm:@narumitw/pi-plan-mode",
-      "lazy": true,
-      "cmd": [
-        "plan"
-      ],
-      "keywords": [
-        "plan mode",
-        "read-only plan"
-      ],
-      "description": "Read-only planning workflow"
-    },
-    {
-      "name": "telegram",
-      "source": "npm:@llblab/pi-telegram",
-      "lazy": true,
-      "cmd": [
-        "telegram-setup",
-        "telegram-status",
-        "telegram-disconnect"
-      ],
-      "keywords": [
-        "telegram"
-      ],
-      "description": "Telegram bot bridge (connects on first use)"
     },
     {
       "name": "sessions",

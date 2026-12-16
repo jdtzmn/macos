@@ -11,11 +11,6 @@
     "gitStatus": false,
     "runtime": false
   },
-  "extensionStatuses": {
-    "placements": {
-      "pi-lens-lsp": "right"
-    }
-  },
   "components": {
     "editor": {
       "enabled": true,
@@ -160,7 +155,6 @@
           "extensionStatuses": {
             "defaultPlacement": "right",
             "placements": {
-              "pi-lens-lsp": "right",
               "pi-lazy": "off",
               "background-tasks": "right"
             },
