@@ -20,8 +20,8 @@
       "source": "npm:@juicesharp/rpiv-ask-user-question@2.16.0",
       "extensions": []
     },
-    "npm:@firstpick/pi-themes-bundle@0.1.7",
-    "npm:billion-context@0.1.216",
+    "npm:@firstpick/pi-themes-bundle@0.1.9",
+    "npm:billion-context@0.1.219",
     "git:github.com/jdtzmn/pi-image-view@610b6cb5d88411b029b4688f161aa72a263aef5d",
     "npm:pi-zentui@0.21.0",
     {
@@ -36,7 +36,7 @@
     },
     {
       "_comment": "Exclude Anthropic attribution because remote VMs may not have ~/.claude.json, causing provider-request failures.",
-      "source": "npm:pi-background-tasks@2.4.2",
+      "source": "npm:pi-background-tasks@2.6.10",
       "extensions": [
         "-extensions/anthropic-attribution.ts"
       ]
@@ -45,15 +45,15 @@
     "npm:entities@6.0.1",
     "npm:highlight.js@10.7.3",
     {
-      "source": "npm:pi-intercom@0.12.0",
+      "source": "npm:pi-intercom@0.19.0",
       "extensions": []
     },
     "npm:@rahularya01/pi-lazy",
     {
-      "source": "npm:pi-sessions",
+      "source": "npm:pi-sessions@0.25.1",
       "extensions": []
     },
-    "npm:pi-suggest",
+    "npm:pi-suggest@0.1.2",
     "npm:glimpseui@0.8.1",
     {
       "source": "npm:pi-hop@0.1.0",
