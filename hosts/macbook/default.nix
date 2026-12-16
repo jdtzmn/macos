@@ -1,6 +1,5 @@
 {
   pkgs,
-  herdr,
   light,
   repoDir ? null,
   separateAdminAccount ? false,
@@ -166,7 +165,7 @@ in
   # of refusing to switch.
   home-manager.backupFileExtension = "backup";
   home-manager.extraSpecialArgs = {
-    inherit repoDir herdr light;
+    inherit repoDir light;
     enableSprite = true;
   };
   home-manager.users.jacob = {

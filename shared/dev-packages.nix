@@ -1,4 +1,4 @@
-{ lib, pkgs, herdr, enableSprite ? false, ... }:
+{ lib, pkgs, enableSprite ? false, ... }:
 {
   home.packages = with pkgs;
     [
@@ -13,7 +13,6 @@
       fzf
       bat
       ripgrep
-      herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
       delta
       lazygit
       eza

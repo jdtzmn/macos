@@ -1,6 +1,6 @@
 ---
 name: needs-attention
-description: Turn this session into an inbox that watches chosen agent tabs (Rex, herdr), alerts in priority order only when one needs the user's eyes, relays the user's replies back to the tabs (through the orchestrator when there is one), and keeps a record of open PRs and design decisions.
+description: Turn this session into an inbox that watches chosen agent tabs (Rex), alerts in priority order only when one needs the user's eyes, relays the user's replies back to the tabs (through the orchestrator when there is one), and keeps a record of open PRs and design decisions.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ The inbox sits beside an **orchestrator** (a tab where the user plans and dispat
 
 ## Start
 
-1. Ask which tabs to watch, unless the invocation named them. Offer what exists: for Rex, `rex ls` and `rex window ls -s <session>`; for herdr, `herdr agent list`. Accept a whole session ("all of Repo"), single tabs, and an optional orchestrator tab. For any other multiplexer, ask the user how to read a pane's status and output.
+1. Ask which tabs to watch, unless the invocation named them. Offer what exists: for Rex, `rex ls` and `rex window ls -s <session>`. Accept a whole session ("all of Repo"), single tabs, and an optional orchestrator tab. For any other multiplexer, ask the user how to read a pane's status and output.
 2. Confirm the **watch list** in one line, then run the first sweep (**Watch**, with a fresh state file).
 
 ## Watch
@@ -25,7 +25,7 @@ For Rex, `watch-rex.sh` (next to this file) polls every 30 seconds and exits whe
 bash <skill dir>/watch-rex.sh /tmp/needs-attention-$REX_BLOCK.tsv <target>...
 ```
 
-In Pi, start it with `bg_run` (`isAgent: false`, no timeout), which wakes this session when it exits. A target is a session label (every tab in it) or `<session>:<tab label or window ID>`. The state file holds the latest state of every watched pane; delete it to sweep again from scratch (after summarization, or when the user asks for a fresh look). For herdr panes, poll `herdr agent list` the same way and read with `herdr agent read`.
+In Pi, start it with `bg_run` (`isAgent: false`, no timeout), which wakes this session when it exits. A target is a session label (every tab in it) or `<session>:<tab label or window ID>`. The state file holds the latest state of every watched pane; delete it to sweep again from scratch (after summarization, or when the user asks for a fresh look).
 
 ## Triage
 
@@ -80,7 +80,7 @@ The report is calm: the user should see at once the few things worth their time.
 When the user answers an item (`2: logged in`, `2 yes, go ahead`, or a reply that plainly fits a single open item), carry it to the work. Ask which item only when the reply could fit more than one.
 
 - **Route.** With an orchestrator watched and the item on another tab, send to the orchestrator: `From Jacob's inbox, for <tab label>: <reply>`. Add the item's question in a short clause when the reply alone would be unclear (`re "approve points 1–6?": yes`). Without an orchestrator, or when the item is the orchestrator's own, send the reply to the item's pane as written.
-- **Send.** Rex: `rex send -s <session> -b <block> '<text>' && rex send-key -s <session> -b <block> enter`, as one line. First check the input box at the bottom of the pane's capture: if it holds the user's unsent draft, tell the user instead of typing into it. Herdr: `herdr agent prompt`.
+- **Send.** Rex: `rex send -s <session> -b <block> '<text>' && rex send-key -s <session> -b <block> enter`, as one line. First check the input box at the bottom of the pane's capture: if it holds the user's unsent draft, tell the user instead of typing into it.
 - **Confirm.** After a few seconds, check that `program_status` is `working` or that the capture shows the text. Mark the item `relayed` in the next report; it resolves when the target picks it up and goes back to `working`. If the text sits unsent, say so and point to `go <n>`.
 
 The relayed text carries the user's own words and decision. The inbox adds only routing (the prefix and the question clause), never instructions of its own.

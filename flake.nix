@@ -24,16 +24,13 @@
         sprite-cli.url = "github:jamiebrynes7/sprite-cli-nix";
         sprite-cli.inputs.nixpkgs.follows = "nixpkgs";
 
-        # Herdr terminal workspace manager
-        herdr.url = "github:herdrdev/herdr/v0.9.5";
-
         # Light (Pi sessions behind a broker); keeps its own nixpkgs for Node 24
         light.url = "github:jdtzmn/light";
     };
 
 
     # Flake outputs
-    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, darwin, nix-homebrew, sprite-cli, herdr, light }:
+    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, darwin, nix-homebrew, sprite-cli, light }:
     let
         repoDir = builtins.getEnv "REPO_DIR";
         unstablePkgsDarwin = import nixpkgs-unstable { system = "aarch64-darwin"; };
@@ -57,7 +54,7 @@
                 ./hosts/macbook/default.nix
             ];
             specialArgs = {
-                inherit repoDir separateAdminAccount herdr light;
+                inherit repoDir separateAdminAccount light;
             };
         };
         linuxPkgs = import nixpkgs {
@@ -79,7 +76,7 @@
                 ./hosts/linux/home.nix
             ];
             extraSpecialArgs = {
-                inherit repoDir username homeDirectory enableSprite herdr;
+                inherit repoDir username homeDirectory enableSprite;
             };
         };
 
@@ -111,7 +108,7 @@
                 ./hosts/linux/home.nix
             ];
             extraSpecialArgs = {
-                inherit repoDir herdr;
+                inherit repoDir;
                 username = devpodUsername;
                 homeDirectory = devpodHomeDirectory;
                 enableSprite = false;
