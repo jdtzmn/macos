@@ -39,23 +39,6 @@
       "description": "Hashline-anchored read/edit tools"
     },
     {
-      "name": "subagents",
-      "source": "npm:@tintinweb/pi-subagents",
-      "lazy": true,
-      "tools": [
-        "Agent",
-        "SubagentWorkflow",
-        "get_subagent_result",
-        "steer_subagent"
-      ],
-      "keywords": [
-        "subagent",
-        "delegate task",
-        "workflow"
-      ],
-      "description": "Subagent orchestration"
-    },
-    {
       "name": "ask-user",
       "source": "npm:@juicesharp/rpiv-ask-user-question",
       "lazy": true,

@@ -10,14 +10,10 @@
     "claude-bridge/claude-opus-5-5",
     "claude-bridge/claude-sonnet-5-5"
   ],
-  "lastChangelogVersion": "1.9.0",
+  "lastChangelogVersion": "1.9.1",
   "packages": [
     {
       "source": "npm:pi-web-access@0.25.0",
-      "extensions": []
-    },
-    {
-      "source": "npm:@tintinweb/pi-subagents@0.19.0",
       "extensions": []
     },
     {
