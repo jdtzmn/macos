@@ -41,7 +41,7 @@
     {
       "name": "ask-user",
       "source": "npm:@juicesharp/rpiv-ask-user-question",
-      "lazy": true,
+      "lazy": "after-start",
       "tools": [
         "ask_user_question"
       ],
