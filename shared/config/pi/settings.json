@@ -10,14 +10,14 @@
     "claude-bridge/claude-opus-5-5",
     "claude-bridge/claude-sonnet-5-5"
   ],
-  "lastChangelogVersion": "1.9.1",
+  "lastChangelogVersion": "1.10.0",
   "packages": [
     {
       "source": "npm:pi-web-access@0.25.0",
       "extensions": []
     },
     {
-      "source": "npm:@juicesharp/rpiv-ask-user-question@2.7.1",
+      "source": "npm:@juicesharp/rpiv-ask-user-question@2.16.0",
       "extensions": []
     },
     "npm:@firstpick/pi-themes-bundle@0.1.7",
@@ -29,7 +29,7 @@
       "extensions": []
     },
     "npm:pi-claude-bridge@0.13.3",
-    "npm:@gotgenes/pi-permission-system@42.0.0",
+    "npm:@gotgenes/pi-permission-system@52.1.0",
     {
       "source": "npm:pi-hashline-edit-pro@6.4.7",
       "extensions": []
