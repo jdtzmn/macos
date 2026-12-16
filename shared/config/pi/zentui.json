@@ -16,9 +16,9 @@
       "enabled": true,
       "style": "opencode-copy-friendly",
       "colorSource": "theme",
-      "borderColorMode": "static",
+      "borderColorMode": "adaptive",
       "modelLabel": "name",
-      "viewportIndicators": true,
+      "viewportIndicators": false,
       "styles": {
         "opencode": {
           "metadataFormat": "$model  $provider(  $thinking)",
