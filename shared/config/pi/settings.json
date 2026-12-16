@@ -54,6 +54,7 @@
       "extensions": []
     },
     "npm:pi-suggest",
+    "npm:glimpseui@0.8.1",
     {
       "source": "npm:pi-hop@0.1.0",
       "extensions": []
