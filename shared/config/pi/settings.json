@@ -41,7 +41,7 @@
         "-extensions/anthropic-attribution.ts"
       ]
     },
-    "git:github.com/jdtzmn/premind@b5cf3c7044de9fcc9faff748b22f21a57550036c",
+    "git:github.com/jdtzmn/premind@3e27b48d7b6c09c4514980122ecddf762f96282b",
     "npm:entities@6.0.1",
     "npm:highlight.js@10.7.3",
     {
