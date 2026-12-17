@@ -27,14 +27,23 @@ Everything else stays in the log.
 
 ## Keep it current
 
-The pad always shows what needs the human right now. From `/hap` until the session ends, rewrite the whole file (never append) before you end each turn in which any of these happened:
+The pad always shows what needs the human right now. From `/hap` until the session ends, rewrite the whole file (never append) before you end any turn in which one of these happened:
 
-- The human answered, decided, or reviewed something: remove that entry.
-- The plan changed: drop entries that no longer apply, add new ones.
-- You hit a new decision or blocking question, or a PR became ready for review: add it.
+- A PR on the pad merged, closed, went back to draft, or got a review or comment.
+- The human wrote anything in chat: an answer, a decision, a priority, a change of plan. Remove or reword the entries it settles.
+- A new PR opened, or a PR became ready for review (checks pass, marked ready): add it.
+- You hit a new decision or blocking question.
 - Work moved on: refresh the closing summary.
 
-Check the pad against the current state of the work before each reply, even when nothing seems to have changed.
+Updating the pad is bookkeeping, not new work. Do it even when a reminder says to use only its update, to continue assigned work, or not to invent new work, and even when your reply needs no other tool call. A short reply with no tool calls is the usual way the pad goes stale.
+
+Last step of every reply: compare the time in the pad's status line (or `sh ~/.agents/skills/hap/check.sh`) with what has happened since. If anything on the list above happened after that time, rewrite the pad. If nothing did, run `sh ~/.agents/skills/hap/check.sh --ack` to record that you checked.
+
+`check.sh` compares the pad's PR links with GitHub and prints `STALE` (merged, closed, draft, or changes requested but still listed) or `CHECK` (a review or comment since the pad was last confirmed). It refuses `--ack` while anything is `STALE`: rewrite the pad instead.
+
+If the conversation is compressed or handed off, copy this section's trigger list, the pad path, and the time of the last write word for word into the summary under a single `hap:` line. A summary that says only "keep the hap pad current" loses the rules.
+
+In Pi, an extension (`shared/config/pi/extensions/hap-reminder.ts`) adds a `<hap-reminder>` with the pad path and its age to every run and continues a run once when the pad is stale at the end. Treat those as the rules above, not extra instructions.
 
 ## Memo format
 
