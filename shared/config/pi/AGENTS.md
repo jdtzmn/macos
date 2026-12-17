@@ -52,6 +52,18 @@ via per-tool overlays.
 - If validation is needed, use non-revealing checks only (file existence, key-name presence, format/regex pass-fail) without exposing values.
 - If a task would require reading secret values, stop and request a safe alternative instead.
 
+## AWS SSO Sign-In
+
+- If an AWS command fails because the SSO session for a profile is missing or
+  expired, sign in yourself instead of asking first: run
+  `aws sso login --profile <profile>` as a background task with a 60-second
+  timeout. It opens the sign-in page in the browser on this Mac.
+- Use plain `aws sso login`, not the `awsso` shell function, which also
+  switches the `kubectl` context.
+- If the login finishes, continue the task. If it times out, stop and leave a
+  short message in the session naming the profile and asking Jacob to sign in
+  and reply when done. Do not send a notification or retry on a loop.
+
 ## Code Changes
 
 - Treat phased implementation as the default for multi-step work.
