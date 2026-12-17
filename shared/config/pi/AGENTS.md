@@ -52,20 +52,6 @@ via per-tool overlays.
 - If validation is needed, use non-revealing checks only (file existence, key-name presence, format/regex pass-fail) without exposing values.
 - If a task would require reading secret values, stop and request a safe alternative instead.
 
-## AWS SSO Sign-In
-
-- If an AWS command fails because the SSO session for a profile is missing or
-  expired, sign in yourself instead of asking first: run
-  `fish -c 'awsso <profile>'` as a background task with a 60-second timeout.
-  `awsso` is a Fish function (`shared/config/aws.fish` in the macos repo), so
-  call it through `fish -c`. It signs in through the browser on this Mac and
-  points `kubectl` at that account's EKS cluster.
-- `awsso` sets `AWS_PROFILE` only inside its own Fish process, so keep passing
-  `--profile <profile>` (or setting `AWS_PROFILE`) on your own AWS commands.
-- If the login finishes, continue the task. If it times out, stop and leave a
-  short message in the session naming the profile and asking Jacob to sign in
-  and reply when done. Do not send a notification or retry on a loop.
-
 ## Code Changes
 
 - Treat phased implementation as the default for multi-step work.
