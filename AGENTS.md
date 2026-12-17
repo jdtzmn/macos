@@ -23,6 +23,7 @@ Agent guidance for this repository.
 - `hosts/linux/home.nix`: Linux Home Manager config.
 - `shared/*.nix`: shared Home Manager modules (fish, git, nvim, etc).
 - `shared/config/*`: raw config files (fish, wezterm, opencode, nvim).
+- `packages/pi-hap/`: the hap (human attention pad) Pi package: skill plus reminder extension. Loaded by Pi from `shared/config/pi/settings.json`; `shared/config/skills/hap` symlinks to its skill for other harnesses.
 - `shared/config/agents/*`: shared agent guidance (`personal-base.md` + per-tool `overlays/`).
 
 ## Generated Files
@@ -90,6 +91,9 @@ python3 tests/test_npm_cli_packages.py -v
 
 # One regression test
 python3 tests/test_npm_cli_packages.py GlobalNpmPackagesTest.test_fresh_install_and_reapply_always_run_postinstall_then_verify -v
+
+# hap pad checker tests (fake gh; no network)
+sh packages/pi-hap/tests/check.test.sh
 
 # Async dotfiles installer tests (stub installer; never runs setup.sh)
 bash tests/test_setup_async.sh

@@ -1,0 +1,10 @@
+{
+  "name": "pi-hap",
+  "version": "0.1.0",
+  "description": "Human attention pad for Pi: a live memo beside the terminal listing what needs the human, with a reminder extension that keeps it current.",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./extensions"],
+    "skills": ["./skills"]
+  }
+}

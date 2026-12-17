@@ -20,7 +20,7 @@ Everything else stays in the log.
 
 ## Start
 
-1. Run `sh ~/.agents/skills/hap/open.sh`. It prints the pad path; remember it, since every update rewrites that file. Running it again is safe: it reuses this pane's pad file and pad pane, and reopens the pane if the human closed it.
+1. Run `sh <skill dir>/open.sh`, where `<skill dir>` is the directory containing this SKILL.md. It prints the pad path; remember it, since every update rewrites that file. Running it again is safe: it reuses this pane's pad file and pad pane, and reopens the pane if the human closed it.
 2. Read the pad. If it already has entries, keep the ones that still apply.
 3. Rewrite the pad with what needs the human now (format below).
 4. Done when `rex capture -b "$(cat <pad path>.pane)" --trim` shows the memo text. Tell the human the pad path.
@@ -37,13 +37,13 @@ The pad always shows what needs the human right now. From `/hap` until the sessi
 
 Updating the pad is bookkeeping, not new work. Do it even when a reminder says to use only its update, to continue assigned work, or not to invent new work, and even when your reply needs no other tool call. A short reply with no tool calls is the usual way the pad goes stale.
 
-Last step of every reply: compare the time in the pad's status line (or `sh ~/.agents/skills/hap/check.sh`) with what has happened since. If anything on the list above happened after that time, rewrite the pad. If nothing did, run `sh ~/.agents/skills/hap/check.sh --ack` to record that you checked.
+Last step of every reply: compare the time in the pad's status line (or `sh <skill dir>/check.sh`) with what has happened since. If anything on the list above happened after that time, rewrite the pad. If nothing did, run `sh <skill dir>/check.sh --ack` to record that you checked.
 
-`check.sh` compares the pad's PR links with GitHub and prints `STALE` (merged, closed, draft, or changes requested but still listed) or `CHECK` (a review or comment since the pad was last confirmed). It refuses `--ack` while anything is `STALE`: rewrite the pad instead.
+`<skill dir>/check.sh` compares the pad's PR links with GitHub and prints `STALE` (merged, closed, draft, or changes requested but still listed) or `CHECK` (a review or comment since the pad was last confirmed). It refuses `--ack` while anything is `STALE`: rewrite the pad instead.
 
-If the conversation is compressed or handed off, copy this section's trigger list, the pad path, and the time of the last write word for word into the summary under a single `hap:` line. A summary that says only "keep the hap pad current" loses the rules.
+If the conversation is compressed or handed off, copy this section's trigger list, the pad path, the absolute paths of `open.sh` and `check.sh`, and the time of the last write word for word into the summary under a single `hap:` line. A summary that says only "keep the hap pad current" loses the rules.
 
-In Pi, an extension (`shared/config/pi/extensions/hap-reminder.ts`) adds a `<hap-reminder>` with the pad path and its age to every run and continues a run once when the pad is stale at the end. Treat those as the rules above, not extra instructions.
+In Pi, the extension in the `pi-hap` package that ships this skill adds a `<hap-reminder>` with the pad path and its age to every run and continues a run once when the pad is stale at the end. Treat those as the rules above, not extra instructions.
 
 ## Memo format
 

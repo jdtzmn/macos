@@ -1,9 +1,9 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { homedir } from "node:os";
-import { join, normalize } from "node:path";
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { dirname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-// Keeps the hap pad (see ~/.agents/skills/hap/SKILL.md) current without relying on the agent
+// Keeps the hap pad (see ../skills/hap/SKILL.md) current without relying on the agent
 // remembering the skill after context compression.
 //
 //  1. Every run start gets a fresh reminder with the pad path and how long ago it was written.
@@ -15,7 +15,9 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 // Active only after the session has run the skill's open.sh. "Confirmed" means
 // `check.sh --ack` touched <pad>.ack; "written" is the pad's own mtime.
 
-const SKILL_DIR = join(homedir(), ".agents", "skills", "hap");
+// The skill ships beside this extension in the pi-hap package. Resolve symlinks first, since
+// the skill is also exposed to other harnesses through a symlink.
+const SKILL_DIR = join(dirname(realpathSync(fileURLToPath(import.meta.url))), "..", "skills", "hap");
 const CHECK_SH = join(SKILL_DIR, "check.sh");
 const OPEN_COMMAND = /\bsh\s+\S*hap\/open\.sh\b/;
 const PAD_PATH = /hap-[^/\s]+\.md$/;
