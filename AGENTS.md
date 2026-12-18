@@ -50,6 +50,30 @@ Agent guidance for this repository.
 - Repo-specific: `README.md` expects creating `.env` from `.env.example` before running full setup.
 - Repo-specific: some commands rely on environment passthrough (`sudo -E`, `--impure`).
 
+## Installing Software
+
+This machine is declarative. When asked to install, add, or remove a package,
+tool, app, or skill, edit the config below instead of running the imperative
+installer. This holds even when the user pastes an imperative command such as
+`brew install`, `npm i -g`, or `npx skills add`: it names the package, not the
+method. Say what you changed and that `make macbook` (or `make linux`) applies
+it; run that only when asked.
+
+- Homebrew cask, brew, or tap: `homebrew.casks` / `brews` / `taps` in
+  `hosts/macbook/default.nix`. A new third-party tap also goes in
+  `nix-homebrew.trust.taps` in the same file.
+- Nix package: `home.packages` in `shared/dev-packages.nix` (shared) or
+  `hosts/macbook/home.nix` (macOS only).
+- Global npm CLI: `shared/npm-cli-packages.nix`.
+- Agent skill: commit it under `shared/config/skills/<name>/`. `~/.agents/skills`
+  is a symlink to that directory, so `npx skills add -g` writes into the repo;
+  review the result and commit it rather than leaving it untracked.
+- Pi/OpenCode plugin: pin it per "Dependency Pinning".
+
+Run the imperative command directly only when the user calls it a one-off or
+says to keep it out of config. If it is unclear which kind of package applies,
+ask.
+
 ## Build and Apply Commands
 
 Use repo root unless noted.
