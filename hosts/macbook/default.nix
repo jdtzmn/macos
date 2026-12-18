@@ -247,6 +247,7 @@ in
 
       # Design
       "kap"
+      "openscreen"
       "figma"
 
       # AI Tools
