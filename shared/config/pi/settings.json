@@ -82,7 +82,8 @@
     "{\"source\":\"npm:@rahularya01/pi-lazy\",\"scope\":\"user\"}": "0.3.1",
     "{\"source\":\"npm:@gotgenes/pi-permission-system@42.0.0\",\"scope\":\"user\"}": "42.0.0",
     "{\"source\":\"git:github.com/jdtzmn/pi-image-view@610b6cb5d88411b029b4688f161aa72a263aef5d\",\"scope\":\"user\"}": "0.4.0",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system@52.1.0\",\"scope\":\"user\"}": "52.1.0"
+    "{\"source\":\"npm:@gotgenes/pi-permission-system@52.1.0\",\"scope\":\"user\"}": "52.1.0",
+    "{\"source\":\"git:github.com/jdtzmn/pi-sessions@fe6e4bcbf03859212fb17d11513cf01fd13b2483\",\"scope\":\"user\"}": "0.25.1"
   },
   "radiusIntroShown": true
 }
