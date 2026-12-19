@@ -31,8 +31,8 @@ Confirm the run can finish before writing anything, so a blocker surfaces in the
 - **GitHub CLI with `gh pr edit --attach`** (2.99 or newer), signed in, and the PR reachable:
   `gh --version`, `gh auth status`, `gh pr view`. When `gh` is too old, the human must upgrade it;
   recordings go only to the PR, never to another host.
-- **A recorder** for the surface under test (step 3): OpenScreen's MCP tools or `agent-browser doctor`
-  for web, `vhs --version` for a CLI or TUI.
+- **A recorder** for the surface under test (step 3): `agent-browser doctor` for web, OpenScreen's
+  MCP tools for a native desktop app, `vhs --version` for a CLI or TUI.
 - **The evidence script** runs: `<this skill's directory>/scripts/pr-evidence --help`. It needs
   `python3` (3.9+); with `uv` installed it also brings its own ffmpeg.
 - **A way to run the feature**: the dev server, local stack, Storybook, or a dev tenant, started
@@ -73,17 +73,22 @@ Storybook is enough.
 One recording per scenario, from its first step to the result, so each table row maps to its own
 evidence. Keep videos under 100 MB and screenshots under 10 MB.
 
-- **Web UI or desktop app:** if OpenScreen's MCP tools are available (the `openscreen-demo` skill),
-  record with them: they export an MP4 that plays correctly everywhere, and a zoom or callout on the
-  result helps reviewers. Follow that skill's recording and export steps only; this skill replaces its
-  storyboard length targets and its PR or X delivery step. Without OpenScreen, any screen or browser
-  recorder works (`.webm`, `.mp4`, `.mov`, `.gif`); `agent-browser` is a good default:
+- **Web UI:** record with `agent-browser`. It runs headless, needs no screen-recording permission,
+  keeps the page at full frame so text stays legible, and the publish script fixes its colours:
 
   ```bash
   agent-browser record start "$EVIDENCE/S1.webm" http://localhost:3000/<route>
   # ...perform the scenario's steps...
   agent-browser record stop
   ```
+
+  Use OpenScreen (the `openscreen-demo` skill) instead only when the user asks for a polished video.
+  It records a visible window on the user's screen, so it is slower to drive and its auto-zoom does
+  not reliably land on the result.
+- **Native desktop app:** record with OpenScreen's MCP tools if they are available, following the
+  `openscreen-demo` skill's recording and export steps only; this skill replaces its storyboard length
+  targets and its PR or X delivery step. Hold the result on screen for about two seconds before
+  stopping so it is readable. Otherwise use any screen recorder (`.mp4`, `.mov`, `.webm`, `.gif`).
 
 - **CLI or TUI:** use the `record-cli-demo-with-vhs` skill: one tape per scenario against the real
   binary in an isolated fixture. Attach the MP4, plus the visible output as a `.txt` transcript when
