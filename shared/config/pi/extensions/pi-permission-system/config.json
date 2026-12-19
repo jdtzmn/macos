@@ -1,7 +1,7 @@
 {
   "debugLog": false,
   "permissionReviewLog": true,
-  "promptTimeoutMs": 5000,
+  "promptTimeoutMs": 10000,
   "permission": {
     "*": "allow",
     "path": {
