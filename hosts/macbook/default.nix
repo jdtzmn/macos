@@ -192,9 +192,13 @@ in
     };
   };
 
-  # Say so in the switch output; this reflects the evaluated config, so it only
-  # prints when the agent is actually part of what was applied.
-  system.activationScripts.postActivation.text = pkgs.lib.mkIf keepAwakeOnAc ''
+  # Wake for network access only on the power adapter. On battery it just keeps
+  # the Wi-Fi chip armed and drains power; AC wake is moot while the Mac stays awake.
+  # The machine.toml line reflects the evaluated config, so it only prints when the
+  # keep-awake agent is actually part of what was applied.
+  system.activationScripts.postActivation.text = ''
+    /usr/bin/pmset -b womp 0
+  '' + pkgs.lib.optionalString keepAwakeOnAc ''
     printf '\033[1;32m==> machine.toml: power.keep_awake_on_ac = true (keep-awake-on-ac agent installed)\033[0m\n'
   '';
 
