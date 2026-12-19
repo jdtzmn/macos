@@ -192,6 +192,12 @@ in
     };
   };
 
+  # Say so in the switch output; this reflects the evaluated config, so it only
+  # prints when the agent is actually part of what was applied.
+  system.activationScripts.postActivation.text = pkgs.lib.mkIf keepAwakeOnAc ''
+    printf '\033[1;32m==> machine.toml: power.keep_awake_on_ac = true (keep-awake-on-ac agent installed)\033[0m\n'
+  '';
+
   ##############################
   # Home Manager
   ##############################

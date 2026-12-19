@@ -1,4 +1,4 @@
-.PHONY: help agents macbook macbook-admin linux
+.PHONY: help agents machine-info macbook macbook-admin linux
 
 # Default target shows help
 help:
@@ -34,12 +34,17 @@ machine.toml:
 	cp machine.example.toml machine.toml
 	@echo "Created machine.toml from machine.example.toml; edit it to enable per-machine settings"
 
+# Show the active per-machine settings so it is obvious they are in effect.
+machine-info: machine.toml
+	@printf '\033[1;36m==> machine.toml: per-machine settings in effect\033[0m\n'
+	@grep -vE '^[[:space:]]*(#|$$)' machine.toml | sed 's/^/    /'
+
 # macOS system configuration
-macbook: agents machine.toml
+macbook: agents machine-info
 	REPO_DIR=$(CURDIR) sudo -E nix run nix-darwin -- switch --flake .#macbook --impure
 
 # macOS system configuration from administrator account
-macbook-admin: agents machine.toml
+macbook-admin: agents machine-info
 	sudo rm -rf /tmp/macos-config
 	mkdir -p /tmp/macos-config
 	git ls-files -z | rsync -a --from0 --files-from=- ./ /tmp/macos-config/
