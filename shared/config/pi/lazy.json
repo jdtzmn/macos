@@ -96,25 +96,6 @@
         "other pi session"
       ],
       "description": "Local Pi session coordination"
-    },
-    {
-      "name": "sessions",
-      "source": "npm:pi-sessions",
-      "lazy": "after-start",
-      "tools": [
-        "session_reachable",
-        "session_send_message",
-        "session_cancel",
-        "create_handoff_context",
-        "session_handoff",
-        "session_ask"
-      ],
-      "keywords": [
-        "search past sessions",
-        "session handoff",
-        "session history"
-      ],
-      "description": "Session search, handoff, and messaging"
     }
   ]
 }

@@ -29,7 +29,7 @@ Configured package names:
 - `btw` — side conversations
 - `intercom` — local Pi-session communication
 - `cmux` — cmux terminal integration
-- `plan-mode`, `sessions` — planning and cross-session workflows
+- `plan-mode` — planning workflow
 - `hermes-memory`, `subagents`, `ask-user`, `todo`, `ultra-compact` — on-demand utilities
 
 ## Trigger Behavior
@@ -43,5 +43,5 @@ Configured package names:
 - `shared/config/pi/lazy.json` controls load modes and triggers.
 - `shared/config/pi/settings.json` contains package entries. An entry with `"extensions": []` prevents Pi from running that package's extension factory at startup; pi-lazy loads it later.
 - Keep boot-critical packages eager. Preserve custom package filters, especially the `pi-background-tasks` Anthropic-attribution exclusion.
-- `premind` and `pi-image-view` (pinned to the `jdtzmn` fork) are git-sourced and should remain eager unless pi-lazy is given a local package path.
+- `premind`, `pi-image-view`, and `pi-sessions` (the last two pinned to `jdtzmn` forks) are git-sourced and should remain eager unless pi-lazy is given a local package path.
 - After configuration changes, restart Pi. Validate JSON and compare a clean-launch startup-header measurement before and after changes.

@@ -50,8 +50,8 @@
     },
     "npm:@rahularya01/pi-lazy",
     {
-      "source": "npm:pi-sessions@0.25.1",
-      "extensions": []
+      "_comment": "jdtzmn fork adds Rex-block subagent workers. Move back to npm:pi-sessions once upstream (thurstonsand/pi-sessions) supports Rex. Git-sourced, so it loads eagerly (pi-lazy cannot resolve git sources).",
+      "source": "git:github.com/jdtzmn/pi-sessions@fe6e4bcbf03859212fb17d11513cf01fd13b2483"
     },
     "npm:pi-suggest@0.1.2",
     "npm:pi-deepinfra@0.1.4",
