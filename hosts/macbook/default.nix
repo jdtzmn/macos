@@ -22,6 +22,35 @@ let
       fi
     done
   '';
+  dockerPruneLog = "/Users/jacob/Library/Logs/docker-prune.log";
+  # OrbStack is often stopped at 03:00, so start it for the prune and stop it
+  # again only if this job started it.
+  dockerPrune = pkgs.writeShellScript "docker-prune" ''
+    set -u
+    PATH=/opt/homebrew/bin:/usr/local/bin:/etc/profiles/per-user/jacob/bin:$PATH
+    log() { printf '[%s] %s\n' "$(date '+%Y-%m-%dT%H:%M:%S%z')" "$*"; }
+    disk() { du -sk "$HOME/Library/Group Containers/HUAQ24HBR6.dev.orbstack/data" 2>/dev/null | awk '{printf "%.1f GiB", $1/1048576}'; }
+
+    log "Docker prune started (OrbStack data: $(disk))"
+    started=false
+    if [ "$(orb status 2>/dev/null)" != "Running" ]; then
+      log "Starting OrbStack"
+      orb start || { log "Docker prune finished (exit=1): OrbStack did not start"; exit 1; }
+      started=true
+    fi
+    for _ in $(seq 60); do docker info >/dev/null 2>&1 && break; sleep 2; done
+
+    # docker rejects --volumes with the until filter, so prune volumes separately.
+    docker system prune -af --filter 'until=168h' && docker volume prune -af
+    status=$?
+
+    if [ "$started" = true ]; then
+      log "Stopping OrbStack"
+      orb stop || true
+    fi
+    log "Docker prune finished (exit=$status, OrbStack data: $(disk))"
+    exit "$status"
+  '';
 in
 {
   # Disable nix because we're using Determinate Nix
@@ -135,22 +164,13 @@ in
   launchd.user.agents.docker-prune = {
     serviceConfig = {
       Label = "com.jacob.docker-prune";
-      ProgramArguments = [
-        "/bin/sh"
-        "-c"
-        # PATH includes Homebrew (OrbStack) and the user's nix profile so
-        # `docker` resolves regardless of which provider is active.
-        # Split into two steps: docker rejects `--volumes` together with the
-        # `until` filter, so we time-filter the system prune and then prune
-        # dangling volumes separately.
-        "PATH=/opt/homebrew/bin:/usr/local/bin:$HOME/.nix-profile/bin:$PATH; export PATH; printf '[%s] Docker prune started\\n' \"$(date '+%Y-%m-%dT%H:%M:%S%z')\"; docker system prune -af --filter 'until=168h' && docker volume prune -af; status=$?; printf '[%s] Docker prune finished (exit=%s)\\n' \"$(date '+%Y-%m-%dT%H:%M:%S%z')\" \"$status\"; exit \"$status\""
-      ];
+      ProgramArguments = [ "${dockerPrune}" ];
       StartCalendarInterval = [
         { Hour = 3; Minute = 0; }
       ];
       RunAtLoad = false;
-      StandardOutPath = "/Users/jacob/Library/Logs/docker-prune.log";
-      StandardErrorPath = "/Users/jacob/Library/Logs/docker-prune.log";
+      StandardOutPath = dockerPruneLog;
+      StandardErrorPath = dockerPruneLog;
     };
   };
 
