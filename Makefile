@@ -28,12 +28,18 @@ agents:
 	@cat $(AGENTS_PI_OVERLAY) >> $(PI_AGENTS)
 	@echo "Generated $(PI_AGENTS)"
 
+# Per-machine settings (gitignored), seeded once from the committed template.
+# Edit machine.toml, then re-run a macOS target to apply.
+machine.toml:
+	cp machine.example.toml machine.toml
+	@echo "Created machine.toml from machine.example.toml; edit it to enable per-machine settings"
+
 # macOS system configuration
-macbook: agents
+macbook: agents machine.toml
 	REPO_DIR=$(CURDIR) sudo -E nix run nix-darwin -- switch --flake .#macbook --impure
 
 # macOS system configuration from administrator account
-macbook-admin: agents
+macbook-admin: agents machine.toml
 	sudo rm -rf /tmp/macos-config
 	mkdir -p /tmp/macos-config
 	git ls-files -z | rsync -a --from0 --files-from=- ./ /tmp/macos-config/

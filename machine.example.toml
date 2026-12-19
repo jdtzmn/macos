@@ -1,0 +1,8 @@
+# Per-machine settings. `make macbook` copies this to machine.toml (gitignored)
+# if it is missing; edit machine.toml, then re-run `make macbook` to apply.
+# Anything absent falls back to the default shown here.
+
+[power]
+# Keep this Mac awake with the lid closed while on AC power, so it stays
+# reachable over the network (for example Rex). It sleeps normally on battery.
+keep_awake_on_ac = false

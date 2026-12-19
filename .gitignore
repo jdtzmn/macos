@@ -134,3 +134,6 @@ shared/config/opencode/*.bili-last
 
 # Node
 package-lock.json
+
+# Per-machine settings, seeded from machine.example.toml by make
+/machine.toml

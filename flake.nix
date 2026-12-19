@@ -33,6 +33,14 @@
     outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, darwin, nix-homebrew, sprite-cli, light }:
     let
         repoDir = builtins.getEnv "REPO_DIR";
+        # Per-machine choices live in a gitignored machine.toml (seeded from
+        # machine.example.toml by make). Flakes cannot see untracked files, so it
+        # is read by absolute path, which --impure allows.
+        machineFile = "${repoDir}/machine.toml";
+        machine =
+            if repoDir != "" && builtins.pathExists machineFile
+            then builtins.fromTOML (builtins.readFile machineFile)
+            else { };
         unstablePkgsDarwin = import nixpkgs-unstable { system = "aarch64-darwin"; };
         unstablePkgsLinux = import nixpkgs-unstable { system = "x86_64-linux"; };
         mkDarwinSystem = { separateAdminAccount ? false }: darwin.lib.darwinSystem {
@@ -54,7 +62,7 @@
                 ./hosts/macbook/default.nix
             ];
             specialArgs = {
-                inherit repoDir separateAdminAccount light;
+                inherit repoDir separateAdminAccount light machine;
             };
         };
         linuxPkgs = import nixpkgs {
