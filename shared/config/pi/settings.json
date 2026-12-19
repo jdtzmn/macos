@@ -55,6 +55,7 @@
     },
     "npm:pi-suggest@0.1.2",
     "npm:pi-deepinfra@0.1.4",
+    "npm:@opencode/console@0.1.18",
     "npm:glimpseui@0.8.1",
     {
       "source": "npm:pi-hop@0.1.0",
