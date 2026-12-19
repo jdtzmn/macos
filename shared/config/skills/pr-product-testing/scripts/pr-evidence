@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Stage and publish product-testing evidence for a pull request. Usage: ../SKILL.md, or `pr-evidence --help`.
+# With uv, ffmpeg comes bundled through imageio-ffmpeg; without it, plain python3 and ffmpeg on PATH.
+set -euo pipefail
+script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/pr_evidence.py"
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --quiet --no-project --with imageio-ffmpeg==0.8.1 python "$script" "$@"
+fi
+exec python3 "$script" "$@"

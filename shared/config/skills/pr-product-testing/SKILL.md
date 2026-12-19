@@ -31,8 +31,10 @@ Confirm the run can finish before writing anything, so a blocker surfaces in the
 - **GitHub CLI with `gh pr edit --attach`** (2.99 or newer), signed in, and the PR reachable:
   `gh --version`, `gh auth status`, `gh pr view`. When `gh` is too old, the human must upgrade it;
   recordings go only to the PR, never to another host.
-- **A recorder** for the surface under test (step 3): `agent-browser doctor` for web, `vhs --version`
-  for a CLI or TUI.
+- **A recorder** for the surface under test (step 3): OpenScreen's MCP tools or `agent-browser doctor`
+  for web, `vhs --version` for a CLI or TUI.
+- **The evidence script** runs: `<this skill's directory>/scripts/pr-evidence --help`. It needs
+  `python3` (3.9+); with `uv` installed it also brings its own ffmpeg.
 - **A way to run the feature**: the dev server, local stack, Storybook, or a dev tenant, started
   now.
 
@@ -69,10 +71,13 @@ Storybook is enough.
 ## 3. Record each scenario
 
 One recording per scenario, from its first step to the result, so each table row maps to its own
-evidence. Keep videos under 100 MB and screenshots under 10 MB. Name files by scenario ID.
+evidence. Keep videos under 100 MB and screenshots under 10 MB.
 
-- **Web UI:** any screen or browser recording works (`.webm`, `.mp4`, `.mov`, `.gif`). With nothing
-  else at hand, use `agent-browser`:
+- **Web UI or desktop app:** if OpenScreen's MCP tools are available (the `openscreen-demo` skill),
+  record with them: they export an MP4 that plays correctly everywhere, and a zoom or callout on the
+  result helps reviewers. Follow that skill's recording and export steps only; this skill replaces its
+  storyboard length targets and its PR or X delivery step. Without OpenScreen, any screen or browser
+  recorder works (`.webm`, `.mp4`, `.mov`, `.gif`); `agent-browser` is a good default:
 
   ```bash
   agent-browser record start "$EVIDENCE/S1.webm" http://localhost:3000/<route>
@@ -80,58 +85,43 @@ evidence. Keep videos under 100 MB and screenshots under 10 MB. Name files by sc
   agent-browser record stop
   ```
 
-  agent-browser's WebM stores full-range colour, which browsers play washed out. Re-encode before
-  attaching:
-
-  ```bash
-  ffmpeg -i S1.webm -vf scale=in_range=full:out_range=limited,format=yuv420p \
-    -color_range tv -c:v libx264 -crf 23 -movflags +faststart S1.mp4
-  ```
-
 - **CLI or TUI:** use the `record-cli-demo-with-vhs` skill: one tape per scenario against the real
-  binary in an isolated fixture, attaching the MP4 (or GIF). Keep the `.tape` beside the recording
-  so the scenario can be re-run.
+  binary in an isolated fixture. Attach the MP4, plus the visible output as a `.txt` transcript when
+  the exact text matters.
 - **Slack, email, or an agent turn:** a screen recording of the conversation plus a short text
-  transcript; for an agent turn, include the trace ID.
+  transcript (under 20 KB); for an agent turn, include the trace ID.
 - **An API:** a request-and-response transcript.
 
 A screenshot alone counts only when the change is wording alone; otherwise screenshots go beside a
 recording, not in place of one. With no way to record video, stop and say so.
 
-This is evidence, not marketing: plain and complete beats polished. Reach for `openscreen-demo` only
-when the user asks for a polished demo video.
-
 ## 4. Publish and fill in the table
 
-Write the PR body's `## Product testing` section, replacing any previous one and leaving the rest of
-the body intact:
+`P=<this skill's directory>/scripts/pr-evidence`, run from the PR's worktree:
 
-```markdown
-## Product testing
-
-Tested at `<short-sha>`.
-
-| ID | Scenario | Steps | Expected | Observed |
-|----|----------|-------|----------|----------|
-| S1 | Invitee sees the pending invitation | … | … | … |
-
-### S1: Invitee sees the pending invitation
-
-![S1](./S1.mp4)
+```bash
+$P add S1 "$EVIDENCE/S1.webm" --title "Invitee sees the pending invitation"
+$P add S2 "$EVIDENCE/S2.mp4" "$EVIDENCE/S2.txt" --title "Bad input exits 2 with a hint"
+git push            # the tested commit must be on the PR branch
+$P publish          # --dry-run prints the new body without touching the PR
 ```
+
+`add` refuses uncommitted or untracked changes, because it records HEAD as the commit each scenario
+was recorded against. It re-encodes a full-range video (agent-browser's WebM plays washed out
+otherwise) to an MP4. `publish` writes the PR body's `## Product testing` section (the scenario
+table, one subsection per scenario with its recordings attached, and a hidden comment with each
+scenario's commit), replacing any previous section and leaving the rest of the body alone. Then edit
+the PR body and replace every `TODO`:
 
 - **Steps:** what was done, short enough to repeat by hand.
 - **Expected:** the result from your scenario list.
 - **Observed:** what the recording shows, described from the recording. When it differs from
   Expected, the feature is not done: fix it, record again, and publish again.
 
-Save the full body as `body.md` in the evidence directory and upload in one command; `gh` rewrites
-each `./S1.mp4` reference to the uploaded asset:
+After user-visible code changes, re-record only the affected scenarios, `add` them again (that
+replaces their recordings), and publish again. Steps and Expected carry over; Observed resets for
+each re-recorded scenario.
 
-```bash
-cd "$EVIDENCE"
-gh pr edit <pr> --body-file body.md --attach ./S1.mp4 --attach ./S2.mp4
-```
-
-Done when every scenario has a recording attached, every Observed cell matches what its recording
-shows, and the tested commit is on the PR branch. Then continue carrying the PR to ready.
+Done when every scenario has a recording attached, no `TODO` remains, every Observed cell matches
+what its recording shows, and the tested commit is on the PR branch. Then continue carrying the PR to
+ready.
