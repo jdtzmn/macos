@@ -62,7 +62,8 @@
       "extensions": []
     },
     "git:github.com/ayghri/i-have-adhd@e32d02007cdb317887b52327ea66da0cc9c7a319",
-    "~/Documents/GitHub/macos/packages/pi-hap"
+    "~/Documents/GitHub/macos/packages/pi-hap",
+    "~/Documents/GitHub/macos/packages/pi-conductor"
   ],
   "skills": [
     "~/.local/share/pi-private/skills"

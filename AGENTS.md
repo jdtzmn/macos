@@ -28,6 +28,7 @@ Agent guidance for this repository.
   (flakes cannot see untracked files). Keep `hosts/macbook/default.nix` general and gate
   machine-specific behavior on keys here.
 - `packages/pi-hap/`: the hap (human attention pad) Pi package: skill plus reminder extension. Loaded by Pi from `shared/config/pi/settings.json`; `shared/config/skills/hap` symlinks to its skill for other harnesses.
+- `packages/pi-conductor/`: conductor mode Pi package (`/conduct`): narrows the session to read and delegation tools so it plans and hands changes to pi-sessions workers. Its worker profile is `shared/config/pi/agents/worker.md`. Loaded by Pi from `shared/config/pi/settings.json`.
 - `shared/config/agents/*`: shared agent guidance (`personal-base.md` + per-tool `overlays/`).
 
 ## Generated Files

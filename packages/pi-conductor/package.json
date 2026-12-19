@@ -1,0 +1,9 @@
+{
+  "name": "pi-conductor",
+  "version": "0.1.0",
+  "description": "Conductor mode for Pi: /conduct turns the session into a lead that plans and delegates to persistent workers instead of editing.",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./extensions"]
+  }
+}
