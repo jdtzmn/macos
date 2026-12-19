@@ -23,6 +23,10 @@ Agent guidance for this repository.
 - `hosts/linux/home.nix`: Linux Home Manager config.
 - `shared/*.nix`: shared Home Manager modules (fish, git, nvim, etc).
 - `shared/config/*`: raw config files (fish, wezterm, opencode, nvim).
+- `machine.example.toml` / `machine.toml`: per-machine settings. `machine.toml` is gitignored,
+  seeded from the example by `make macbook`, and read by absolute path under `--impure`
+  (flakes cannot see untracked files). Keep `hosts/macbook/default.nix` general and gate
+  machine-specific behavior on keys here.
 - `packages/pi-hap/`: the hap (human attention pad) Pi package: skill plus reminder extension. Loaded by Pi from `shared/config/pi/settings.json`; `shared/config/skills/hap` symlinks to its skill for other harnesses.
 - `shared/config/agents/*`: shared agent guidance (`personal-base.md` + per-tool `overlays/`).
 

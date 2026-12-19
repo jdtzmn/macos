@@ -3,9 +3,11 @@
   light,
   repoDir ? null,
   separateAdminAccount ? false,
+  machine ? { },
   ...
 }:
 let
+  keepAwakeOnAc = (machine.power or { }).keep_awake_on_ac or false;
   screenshotDirectory = "/Users/jacob/Downloads";
   normalizeScreenshotNames = pkgs.writeShellScript "normalize-screenshot-names" ''
     set -eu
@@ -171,6 +173,22 @@ in
       RunAtLoad = false;
       StandardOutPath = dockerPruneLog;
       StandardErrorPath = dockerPruneLog;
+    };
+  };
+
+  ##############################
+  # Power (opt-in per machine)
+  ##############################
+
+  # Set power.keep_awake_on_ac in machine.toml to keep this Mac awake with the
+  # lid closed while on AC, so it stays reachable (for example Rex). caffeinate -s
+  # only asserts on AC power, so the Mac still sleeps normally on battery.
+  launchd.user.agents.keep-awake-on-ac = pkgs.lib.mkIf keepAwakeOnAc {
+    serviceConfig = {
+      Label = "com.jacob.keep-awake-on-ac";
+      ProgramArguments = [ "/usr/bin/caffeinate" "-s" ];
+      RunAtLoad = true;
+      KeepAlive = true;
     };
   };
 
