@@ -6,9 +6,10 @@
   "enabledModels": [
     "openai-codex/gpt-6-luna",
     "openai-codex/gpt-6.2-sol",
-    "openai-codex/gpt-5.6-terra",
+    "openai-codex/gpt-6.1-terra",
     "claude-bridge/claude-opus-5-5",
-    "claude-bridge/claude-sonnet-5-5"
+    "claude-bridge/claude-sonnet-5-5",
+    "deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1214"
   ],
   "lastChangelogVersion": "1.10.0",
   "packages": [
