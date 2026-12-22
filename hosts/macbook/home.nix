@@ -21,7 +21,9 @@ in
       Label = "com.jacob.billion-context";
       ProgramArguments = [
         "${pkgs.nodejs_24}/bin/node"
-        "${homeDir}/.bun/bin/bili"
+        # Run the copy Pi installs from its npm:billion-context pin in
+        # shared/config/pi/settings.json, so that pin is the only one to bump.
+        "${homeDir}/.pi/agent/npm/node_modules/billion-context/dist/index.js"
         "start"
         "--host"
         "127.0.0.1"
