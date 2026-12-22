@@ -11,7 +11,7 @@
     "claude-bridge/claude-sonnet-5-5",
     "deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1214"
   ],
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "packages": [
     {
       "source": "npm:pi-web-access@0.48.0",
