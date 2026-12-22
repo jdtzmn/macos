@@ -7,6 +7,8 @@
     "openai-codex/gpt-6-luna",
     "openai-codex/gpt-6.2-sol",
     "openai-codex/gpt-6.1-terra",
+    "claude-bridge/claude-opus-5-6",
+    "claude-bridge/claude-sonnet-5-6",
     "claude-bridge/claude-opus-5-5",
     "claude-bridge/claude-sonnet-5-5",
     "deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1214"
@@ -29,7 +31,7 @@
       "source": "npm:pi-hermes-memory@0.13.0",
       "extensions": []
     },
-    "npm:pi-claude-bridge@0.13.3",
+    "npm:pi-claude-bridge@0.13.4",
     "npm:@gotgenes/pi-permission-system@52.1.0",
     {
       "source": "npm:pi-hashline-edit-pro@7.2.1",
