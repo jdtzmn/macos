@@ -25,6 +25,7 @@
     "npm:billion-context@0.1.219",
     "git:github.com/jdtzmn/pi-image-view@610b6cb5d88411b029b4688f161aa72a263aef5d",
     "npm:pi-zentui@0.35.0",
+    "npm:pi-tidy@0.14.2",
     {
       "source": "npm:pi-hermes-memory@0.13.0",
       "extensions": []
