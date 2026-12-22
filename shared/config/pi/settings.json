@@ -1,7 +1,7 @@
 {
   "theme": "tokyo-night",
   "defaultProvider": "claude-bridge",
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultThinkingLevel": "high",
   "enabledModels": [
     "openai-codex/gpt-6-luna",
@@ -9,8 +9,6 @@
     "openai-codex/gpt-6.1-terra",
     "claude-bridge/claude-opus-5-6",
     "claude-bridge/claude-sonnet-5-6",
-    "claude-bridge/claude-opus-5-5",
-    "claude-bridge/claude-sonnet-5-5",
     "deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1214"
   ],
   "lastChangelogVersion": "1.11.0",
