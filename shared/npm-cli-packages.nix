@@ -9,6 +9,9 @@ let
     # self-updates). The MCP entry lives in shared/config/pi/mcp.json and the
     # skill in shared/config/skills/browse; bump all three together.
     "@opencode/browse@0.0.16"
+    # Pinned to the version product-testing recordings were checked with: before
+    # 0.37, `record start` reloads the page and films it loading.
+    "agent-browser@0.45.1"
   ];
   globalNpmPackageArgs =
     lib.concatMapStringsSep " " lib.escapeShellArg globalNpmPackages;

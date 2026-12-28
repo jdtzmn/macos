@@ -263,7 +263,6 @@ in
     brews = [
       # Prefer Homebrew for faster-moving CLI releases that lag in nixpkgs.
       # Programming
-      "agent-browser"
       "aoe"
       "asdf"
       "temporal"
