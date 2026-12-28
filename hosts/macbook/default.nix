@@ -312,7 +312,6 @@ in
       "spotify"
 
       # Programming
-      "cursor"
       "visual-studio-code"
       "zed"
       "1password-cli"
