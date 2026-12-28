@@ -32,7 +32,9 @@ Confirm the run can finish before writing anything, so a blocker surfaces in the
   `gh --version`, `gh auth status`, `gh pr view`. When `gh` is too old, the human must upgrade it;
   recordings go only to the PR, never to another host.
 - **A recorder** for the surface under test (step 3): `agent-browser doctor` for web, OpenScreen's
-  MCP tools for a native desktop app, `vhs --version` for a CLI or TUI.
+  MCP tools for a native desktop app, `vhs --version` for a CLI or TUI. `agent-browser --version`
+  must be 0.37 or newer: older versions reload the page when recording starts, so every video opens
+  on the loading state.
 - **The evidence script** runs: `<this skill's directory>/scripts/pr-evidence --help`. It needs
   `python3` (3.9+); with `uv` installed it also brings its own ffmpeg.
 - **A way to run the feature**: the dev server, local stack, Storybook, or a dev tenant, started
@@ -77,22 +79,33 @@ evidence. Keep videos under 100 MB and screenshots under 10 MB.
   keeps the page at full frame so text stays legible, and the publish script fixes its colours:
 
   ```bash
-  agent-browser record start "$EVIDENCE/S1.webm" http://localhost:3000/<route>
-  # ...perform the scenario's steps...
+  agent-browser open http://localhost:3000/<route>
+  agent-browser wait --text "<text only the loaded scenario shows>"
+  agent-browser snapshot -i   # prints the refs, such as @e1
+  agent-browser batch --bail "record start $EVIDENCE/S1.webm" "wait 1000" "click @e1" "wait 1000"
+  # ...any steps that depend on what the page now shows...
   agent-browser record stop
   ```
+
+  The video must open on the loaded page, so load it before recording:
+  - Wait for text from the scenario's own content. Navigation and sidebar text appears while the
+    content is still loading.
+  - Put the first step in the same `batch` as `record start`, and batch later steps that need no
+    decision from you. Time you spend between commands is filmed as a still page.
+  - Pass a URL to `record start` only when loading is what the scenario tests; it films the load.
+  - A recording does not follow a new tab. Switch to the tab, then start another recording.
 
   Use OpenScreen (the `openscreen-demo` skill) instead only when the user asks for a polished video.
   It records a visible window on the user's screen, so it is slower to drive and its auto-zoom does
   not reliably land on the result.
 - **Native desktop app:** record with OpenScreen's MCP tools if they are available, following the
-  `openscreen-demo` skill's recording and export steps only; this skill replaces its storyboard length
-  targets and its PR or X delivery step. Hold the result on screen for about two seconds before
+  `openscreen-demo` skill's recording, "Cut dead time" and export steps only; this skill replaces its
+  storyboard length targets and its PR or X delivery step. Hold the result on screen for about two seconds before
   stopping so it is readable. Otherwise use any screen recorder (`.mp4`, `.mov`, `.webm`, `.gif`).
 
 - **CLI or TUI:** use the `record-cli-demo-with-vhs` skill: one tape per scenario against the real
-  binary in an isolated fixture. Attach the MP4, plus the visible output as a `.txt` transcript when
-  the exact text matters.
+  binary in an isolated fixture, hiding a slow start as that skill shows. Attach the MP4, plus the
+  visible output as a `.txt` transcript when the exact text matters.
 - **Slack, email, or an agent turn:** a screen recording of the conversation plus a short text
   transcript (under 20 KB); for an agent turn, include the trace ID.
 - **An API:** a request-and-response transcript.

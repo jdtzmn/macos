@@ -342,6 +342,9 @@ tool (`action: "start"` / `"stop"`) and the profiles with the `secrets_*` tools.
 
 ## Recording
 
+Load the page and wait for its content before you start recording, unless loading is what you are
+showing. Otherwise the video opens on a loading screen.
+
 ```bash
 browse recording start ./tmp/demo.mp4 --session github --mode cdp   # add --cursor for a demo
 browse recording stop --session github
