@@ -12,3 +12,9 @@ rex.bind("alt+l", "pane.focus", { direction = "right" })
 rex.set("resume.trust.pi", {
   command = { "pi", "--session", rex.match.uuid },
 })
+
+-- Needs a Light that reports `light --session <uuid>` itself (jdtzmn/light#203);
+-- without that report this rule matches nothing.
+rex.set("resume.trust.light", {
+  command = { "light", "--session", rex.match.uuid },
+})
