@@ -1,5 +1,5 @@
 {
   "memoryMode": "policy-only",
   "lazyInitialization": true,
-  "llmModelOverride": "openai-codex/gpt-5.6-terra"
+  "llmModelOverride": "openai-codex/gpt-6.1-terra"
 }
