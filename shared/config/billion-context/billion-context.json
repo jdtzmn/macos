@@ -1,5 +1,6 @@
 {
   "providers": {},
   "autoUpdate": false,
-  "pi": { "inline": false }
+  "pi": { "inline": false },
+  "compat": { "noCacheControl": true }
 }
