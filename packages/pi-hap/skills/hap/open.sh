@@ -12,8 +12,9 @@ if [ -f "$pane_file" ] && rex block inspect "$(cat "$pane_file")" >/dev/null 2>&
   exit 0
 fi
 
-# Redraws only when the file or pane width changes, so the pane does not flash.
+mdd="$(command -v mdd)" || { echo "hap: mdd (mddog) is not installed" >&2; exit 1; }
+# mdd reloads the pad itself whenever the file changes.
 rex split -b "$REX_BLOCK" --split=right --ratio 40 --focus=false --label HAP --json -- \
-  sh -c 'last=; while :; do now="$(stat -f "%m %z" "$0") $(tput cols)"; [ "$now" != "$last" ] && { last=$now; clear; glowm -no-pager "$0"; }; sleep 1; done' "$pad" |
+  "$mdd" "$pad" |
   jq -er '.block_ids[0]' > "$pane_file"
 echo "$pad"

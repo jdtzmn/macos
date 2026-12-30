@@ -23,7 +23,7 @@ Everything else stays in the log.
 1. Run `sh <skill dir>/open.sh`, where `<skill dir>` is the directory containing this SKILL.md. It prints the pad path; remember it, since every update rewrites that file. Running it again is safe: it reuses this pane's pad file and pad pane, and reopens the pane if the human closed it.
 2. Read the pad. If it already has entries, keep the ones that still apply.
 3. Rewrite the pad with what needs the human now (format below).
-4. Done when `rex capture -b "$(cat <pad path>.pane)" --trim` shows the memo text. Tell the human the pad path.
+4. Done when `rex capture -b "$(cat <pad path>.pane)" --trim` shows a status row with the pad's file name or `Reloaded`. The memo itself is drawn as an image, so its text never appears in the capture. Tell the human the pad path.
 
 ## Keep it current
 
@@ -83,10 +83,10 @@ Rules:
 
   Follow it with the time of the update.
 - Order top-level entries by priority. An entry ranks as high as anything it unblocks, and an entry an agent is waiting on comes before a PR that is merely ready. A priority the human names wins.
-- Every PR in a stack is a child of the stack's base, listed in merge order. Write a child as a quote: `↳` before its number, and a blank `>` line between title and sentence, because `glowm` otherwise joins them into one line.
+- Every PR in a stack is a child of the stack's base, listed in merge order. Write a child as a quote: `↳` before its number, and a blank `>` line between title and sentence, because Markdown otherwise joins them into one line.
 - Number entries down the screen (1, 2, 3, children included) and renumber on every rewrite, so "do 2" in chat means the second entry as currently shown.
 - Decision and blocking-question titles are the question itself.
-- A PR title describes the change and ends with `(#ID)`; the whole title after the number is a link to the PR. Link whole titles only: `glowm` colors a link inside a heading apart from the rest of it.
+- A PR title describes the change and ends with `(#ID)`; the whole title after the number is a link to the PR. Link whole titles only, so the title reads as one link.
 - Link every PR number and Linear issue ID in the descriptions and summary too. Use URLs you have confirmed, such as from `gh pr view <n> --json url` or a Linear lookup; leave the ID as plain text when you cannot.
 - Write "Nothing needs you right now." under the status line when there are no items.
 - Make each entry stand alone: name things in full, so "the fix" becomes "the login redirect fix in `src/auth.ts`".

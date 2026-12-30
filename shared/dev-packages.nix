@@ -5,7 +5,7 @@
       docker
       docker-compose
       atlas
-      (callPackage ./glowm.nix { })
+      (callPackage ./mddog.nix { })
       gh
       gh-dash
       gnumake

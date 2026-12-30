@@ -11,8 +11,8 @@ The skill still works alone in any harness that reads Agent Skills; only the rem
 
 ## Requirements
 
-- A Rex terminal (`REX_BLOCK` set), which provides the pad pane.
-- `glowm`, `gh` (authenticated), `jq`, and a POSIX `sh`.
+- A Rex terminal (`REX_BLOCK` set), which provides the pad pane and draws the images mddog renders the pad as.
+- [`mdd`](https://github.com/qu8n/mddog) (mddog), `gh` (authenticated), `jq`, and a POSIX `sh`.
 
 ## Install
 
