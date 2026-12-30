@@ -8,9 +8,9 @@ via per-tool overlays.
 
 ## Working Style
 
-- For any non-trivial coding task, use a phased workflow by default.
-- Break implementation work into small, logical, incremental steps.
-- After each completed phase, run the smallest relevant validation you can, then create a commit before starting the next phase.
+- For any non-trivial coding task, work in small, logical phases. After each phase, run the smallest relevant validation, then commit.
+- Run slower checks in the background while the next phase starts, and fix what they find in a new commit.
+- Commit when the user says things like "commit this", "save changes", "checkpoint", or "WIP commit".
 - Skip phase-by-phase commits only for trivial single-change tasks, read-only work, or when the user explicitly asks for one final commit.
 
 ## Skill Storage
@@ -24,11 +24,16 @@ via per-tool overlays.
 - Keep project-specific or agent-specific skills in their appropriate local
   directories when the request calls for that scope.
 
-## Proactive Delegation
+## Wall Time
 
-- For non-trivial work, assess whether independent investigation, review, or isolated implementation streams can reduce wall-clock time or protect the primary context.
-- Delegate disjoint streams with explicit scope and expected results; keep the primary agent responsible for synthesis and shared-file changes unless worktree isolation is used.
-- Use direct tools for targeted lookups and tightly coupled edits; use subagents when their independent result materially advances the task.
+Optimize for the elapsed time until the work is safely merged, including CI, review, and the user's time.
+
+- Before each step, ask what the finish is waiting on. Do that first, and start anything slow as soon as its inputs exist.
+- Batch independent tool calls into one turn. Run dependent steps in order, especially git commands in one worktree.
+- Delegate independent streams that will outlast their briefing, or that would flood the primary context, then keep working. Give each stream its own files and an expected result; the primary agent owns synthesis and shared files. Do small tasks yourself.
+- Wait through notifications, not sleep loops. End the turn only when nothing useful is left to do.
+- The user is often the bottleneck. Ask blocking questions early and together, each with a recommendation, and keep working on what does not depend on the answer.
+- Never save time by skipping a required check, an approval, or a correctness fix.
 
 ## Worktrees and Branch Safety
 
@@ -51,13 +56,6 @@ via per-tool overlays.
 - NEVER use commands or tools that would expose `.env` values in logs, output, diffs, prompts, or errors.
 - If validation is needed, use non-revealing checks only (file existence, key-name presence, format/regex pass-fail) without exposing values.
 - If a task would require reading secret values, stop and request a safe alternative instead.
-
-## Code Changes
-
-- Treat phased implementation as the default for multi-step work.
-- Complete work in phases. Break larger tasks into logical, incremental steps.
-- After completing each phase/step, validate the change, then commit it before moving on to the next step.
-- Additional commit intent triggers include requests like "commit this", "save changes", "checkpoint", or "WIP commit".
 
 ## Testing and Validation
 
@@ -82,10 +80,12 @@ via per-tool overlays.
 - Commit message style is imperative and concise (no Conventional Commit prefixes required).
 - When you open a pull request, carry it to ready without asking: do whatever the
   repository requires before ready (for example, recording and publishing test
-  evidence), mark it ready, wait for the full checks, then request review the way
-  the repository says. Stop only for a genuine blocker, and name it concretely: a
-  missing tool, a stack that will not start, a check that needs a human sign-off.
-  Offering to do the next required step is not a blocker; do the step.
+  evidence), mark it ready, and request review the way the repository says right
+  away, while the full checks run. Hold the review for the checks only when the
+  repository says to. Then fix real failures until the checks are green. Stop only
+  for a genuine blocker, and name it concretely: a missing tool, a stack that will
+  not start, a check that needs a human sign-off. Offering to do the next required
+  step is not a blocker; do the step.
 
 ## After a Pull Request Merges
 
